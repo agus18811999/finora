@@ -1969,5 +1969,86 @@ $('backBtn').addEventListener('click',()=>changeMode('login'));
 if(new URLSearchParams(location.search).get('session'))showResult('Sesi sudah berakhir. Silakan masuk kembali.');
 else{try{const s=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');if(s?.idToken&&s?.expiresAt>Date.now()+60000)location.replace('main.html');}catch(e){}}
 </script>
+  
+<!-- FIX: FINORA GOOGLE LOGIN -->
+<script type="module">
+import { initializeApp, getApps, getApp }
+  from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+
+import { getAuth, GoogleAuthProvider, signInWithPopup }
+  from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+
+// GANTI dengan konfigurasi Firebase Finora
+const firebaseConfig = {
+  apiKey: "AIzaSyAEPmkvVw3lMr4LWu8SQ98pgUz2TBPfCl4",
+  authDomain: "finora-finance-a7eb8.firebaseapp.com",
+  projectId: "finora-finance-a7eb8",
+  appId: "1:811611935427:web:6b0cfab08325d54aea4876"
+};
+
+const app = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+const googleBtn = document.getElementById("googleLoginBtn");
+
+googleBtn.addEventListener("click", async () => {
+  if (googleBtn.disabled) return;
+
+  googleBtn.disabled = true;
+  const oldHTML = googleBtn.innerHTML;
+  googleBtn.textContent = "Menghubungkan ke Google...";
+
+  try {
+    const { user } = await signInWithPopup(auth, provider);
+    const token = await user.getIdTokenResult();
+
+    // Simpan menggunakan sistem sesi Finora yang sudah ada
+    remember({
+      idToken: token.token,
+      refreshToken: user.refreshToken,
+      uid: user.uid,
+      email: user.email,
+      name: user.displayName || "",
+      expiresIn: Math.max(
+        1,
+        Math.floor(
+          (Date.parse(token.expirationTime) - Date.now()) / 1000
+        )
+      )
+    });
+
+    window.location.replace("main.html");
+
+  } catch (error) {
+    console.error("FINORA GOOGLE LOGIN ERROR:", error);
+
+    const messages = {
+      "auth/popup-blocked": "Izinkan popup Google di Chrome.",
+      "auth/popup-closed-by-user": "Login Google dibatalkan.",
+      "auth/unauthorized-domain": "Domain Finora belum diizinkan Firebase.",
+      "auth/operation-not-allowed": "Aktifkan Google Sign-In di Firebase.",
+      "auth/network-request-failed": "Koneksi ke Firebase gagal."
+    };
+
+    showResult(
+      messages[error.code] ||
+      error.message ||
+      "Gagal login dengan Google."
+    );
+  } finally {
+    googleBtn.disabled = false;
+    googleBtn.innerHTML = oldHTML;
+  }
+});
+</script>
+
 </body>
 </html>
