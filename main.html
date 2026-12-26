@@ -24433,6 +24433,23 @@ body [data-finora-loading="settings"] .se35-skel-control .f9-skel-card,body [dat
 @media(prefers-reduced-motion:reduce){#content .fr37-collection,#content .fr37-collection *{scroll-behavior:auto}}
 @media print{#content .fr37-collection,#content .fr37-inset{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}#content .fr37-collection-head{break-inside:avoid}}
 
+/* FINORA 40 · Responsive live interpretation below every calculator form. */
+.fn36 .fn36-insight-slot{min-width:0;margin-top:13px}
+.fn36 .fn36-insight{display:grid;gap:8px;min-width:0;box-sizing:border-box;padding:14px;border:1px solid #d0bbd8;border-radius:13px;background:linear-gradient(125deg,#fbf2e9 0%,#f2e6f7 52%,#e5e7f7 100%);box-shadow:inset 0 1px 0 #ffffffb0,0 5px 12px #7a63900d;color:#54416a}
+.fn36 .fn36-insight-positive{background:linear-gradient(125deg,#f0f9e9,#dff0e5 52%,#d7eceb);border-color:#b9d6cb;color:#255b50}
+.fn36 .fn36-insight-warning{background:linear-gradient(125deg,#fff4df,#f9e4da 55%,#f0dce7);border-color:#e5c1b6;color:#80513f}
+.fn36 .fn36-insight-head{display:flex;gap:9px;align-items:center;min-width:0;flex-wrap:wrap;margin-bottom:2px}
+.fn36 .fn36-insight-head .fn36-icon{flex:0 0 33px;width:33px;height:33px;min-width:33px;border-radius:9px;background:#ffffff8f;border-color:#ffffff85;color:inherit;box-shadow:inset 0 1px 0 #fff9}
+.fn36 .fn36-insight-head .fn36-icon svg{width:18px;height:18px}
+.fn36 .fn36-insight-head>div{min-width:0;flex:1 1 100px}
+.fn36 .fn36-insight h3{font-size:13px;line-height:1.25;font-weight:800;letter-spacing:-.015em;color:inherit;margin:0 0 3px}
+.fn36 .fn36-insight-head>div>span{display:block;font-size:10px;line-height:1.3;opacity:.86}
+.fn36 .fn36-insight-badge{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;max-width:100%;white-space:normal;font-size:10px;font-weight:750;line-height:1.3;padding:5px 7px;border:1px solid #ffffff9a;border-radius:7px;background:#ffffff75}
+.fn36 .fn36-insight-badge i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+.fn36 .fn36-insight>strong{display:block;color:inherit;font-size:13px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.fn36 .fn36-insight>p{font-size:12px;line-height:1.6;margin:0;color:inherit;font-weight:500;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:620px){.fn36 .fn36-insight{padding:12px;gap:7px}.fn36 .fn36-insight-head{gap:7px}.fn36 .fn36-insight-badge{font-size:9px}.fn36 .fn36-insight>p{font-size:12px}}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
@@ -32650,8 +32667,30 @@ const FC_TOOLS = [
   {id:'mortgage', sec:'planning',icon:'⌂',name:'Mortgage & KPR',desc:'Angsuran dua fase, bunga, dan uang muka pembelian rumah',fields:[fcN('price','Harga rumah',650000000),fcN('downPct','Uang muka (%)',20,'percent'),fcN('years','Tenor (tahun)',20,'years'),fcN('fixedRate','Bunga awal / tahun (%)',7,'percent'),fcN('fixedYears','Periode bunga awal (tahun)',3,'years'),fcN('floatRate','Asumsi bunga setelahnya (%)',11,'percent'),fcN('fees','Biaya notaris, pajak, dan administrasi',30000000)]},
   {id:'rentbuy', sec:'planning',icon:'⇄',name:'Rent vs Buy House',desc:'Bandingkan nilai kekayaan akhir menyewa dan membeli',fields:[fcN('price','Harga rumah',650000000),fcN('rent','Sewa bulanan saat ini',3500000),fcN('downPct','Uang muka (%)',20,'percent'),fcN('rate','Bunga KPR / tahun (%)',9,'percent'),fcN('tenor','Tenor KPR (tahun)',20,'years'),fcN('years','Horizon perbandingan (tahun)',10,'years'),fcN('growth','Apresiasi harga rumah / tahun (%)',3,'percent'),fcN('rentGrowth','Kenaikan sewa / tahun (%)',4,'percent'),fcN('investReturn','Return investasi alternatif / tahun (%)',6,'percent'),fcN('maintenance','Biaya pemeliharaan rumah / tahun',6000000),fcN('fees','Biaya transaksi saat beli',25000000)]},
   {id:'payoff', sec:'planning',icon:'▦',name:'Debt Repayment',desc:'Simulasi metode Snowball vs Avalanche (hingga 3 utang)',fields:[fcN('bal1','Saldo utang A',18000000),fcN('apr1','Bunga utang A / tahun (%)',18,'percent'),fcN('min1','Minimum cicilan A / bulan',900000),fcN('bal2','Saldo utang B',35000000),fcN('apr2','Bunga utang B / tahun (%)',11,'percent'),fcN('min2','Minimum cicilan B / bulan',1200000),fcN('bal3','Saldo utang C',12000000),fcN('apr3','Bunga utang C / tahun (%)',5,'percent'),fcN('min3','Minimum cicilan C / bulan',600000),fcN('extra','Tambahan pembayaran / bulan',500000),{id:'method',label:'Strategi prioritas',value:'avalanche',unit:'select',options:[['avalanche','Avalanche — bunga tertinggi'],['snowball','Snowball — saldo terkecil']]}]},
-  {id:'retirement', sec:'planning',icon:'☼',name:'Retirement Planning',desc:'Kebutuhan dana pensiun dan proyeksi kecukupan tabungan',fields:[fcN('age','Usia sekarang',30,'years'),fcN('retireAge','Usia mulai pensiun',60,'years'),fcN('expense','Pengeluaran / bulan saat ini',8000000),fcN('inflation','Inflasi / tahun (%)',3.5,'percent'),fcN('saved','Aset investasi untuk pensiun',70000000),fcN('monthly','Setoran pensiun / bulan',1500000),fcN('return','Asumsi return / tahun (%)',7,'percent'),fcN('withdraw','Tingkat penarikan / tahun (%)',4,'percent')]}
+  {id:'retirement', sec:'planning',icon:'☼',name:'Retirement Planning',desc:'Kebutuhan dana pensiun dan proyeksi kecukupan tabungan',fields:[fcN('age','Usia sekarang',30,'years'),fcN('retireAge','Usia mulai pensiun',60,'years'),fcN('expense','Pengeluaran / bulan saat ini',8000000),fcN('inflation','Inflasi / tahun (%)',3.5,'percent'),fcN('saved','Aset investasi untuk pensiun',70000000),fcN('monthly','Setoran pensiun / bulan',1500000),fcN('return','Asumsi return / tahun (%)',7,'percent'),fcN('withdraw','Tingkat penarikan / tahun (%)',4,'percent')]},
+  // 20 additional models (five in each existing category).
+  {id:'realreturn',sec:'invest',icon:'%',name:'Real Investment Return',desc:'Imbal hasil riil setelah inflasi dan asumsi pajak',fields:[fcN('initial','Modal investasi',20000000),fcN('rate','Imbal hasil nominal setahun (%)',8,'percent'),fcN('inflation','Inflasi setahun (%)',3.5,'percent'),fcN('tax','Pajak efektif atas keuntungan positif (%)',0,'percent')]},
+  {id:'breakeven',sec:'invest',icon:'↗',name:'Investment Break-even Price',desc:'Harga jual minimum agar modal dan biaya transaksi tertutup',fields:[fcN('shares','Jumlah unit/lembar',100,'count'),fcN('buyPrice','Harga beli per unit',12000),fcN('buyFee','Total biaya pembelian',15000),fcN('sellFee','Biaya jual (% dari nilai jual)',0.3,'percent'),fcN('current','Harga jual saat ini per unit',12500)]},
+  {id:'bondyield',sec:'invest',icon:'◫',name:'Bond Coupon & Current Yield',desc:'Kupon bersih dan current yield dari harga pembelian obligasi',fields:[fcN('face','Nilai nominal obligasi',10000000),fcN('price','Harga beli obligasi (total)',9800000),fcN('rate','Kupon nominal per tahun (%)',6,'percent'),fcN('tax','Pajak efektif kupon asumsi (%)',10,'percent'),fcN('years','Sisa tenor (tahun, bulat)',3,'years')]},
+  {id:'depositinterest',sec:'invest',icon:'◇',name:'Deposit Interest',desc:'Bunga deposito bersih setelah asumsi pajak dan biaya',fields:[fcN('initial','Dana pokok deposito',20000000),fcN('rate','Bunga nominal per tahun (%)',5,'percent'),fcN('months','Tenor deposito (bulan)',12,'months'),fcN('tax','Pajak efektif bunga (%)',20,'percent'),fcN('fees','Total biaya selama tenor',0)]},
+  {id:'fxspread',sec:'invest',icon:'⇄',name:'Currency Conversion & Spread',desc:'Hitung valuta asing yang diterima dan selisih kurs referensi',fields:[fcN('budget','Dana penukaran dalam Rupiah',5000000),fcN('bankRate','Kurs jual penyedia (Rp per unit valuta)',16500),fcN('refRate','Kurs referensi (Rp per unit valuta)',16200),fcN('fees','Biaya penukaran tetap (Rp)',25000)]},
+  {id:'savingrate',sec:'health',icon:'%',name:'Personal Savings Rate',desc:'Rasio surplus dan tabungan bulanan terhadap pendapatan bersih',fields:[fcN('income','Pendapatan bersih / bulan',10000000),fcN('expense','Seluruh pengeluaran / bulan',7000000),fcN('targetRate','Target rasio tabungan pribadi (%)',20,'percent')]},
+  {id:'runway',sec:'health',icon:'◇',name:'Cash Runway',desc:'Estimasi ketahanan kas jika arus kas bulanan defisit',fields:[fcN('cash','Kas likuid yang tersedia',25000000),fcN('income','Pendapatan rutin / bulan',3000000),fcN('expense','Seluruh pengeluaran / bulan',7000000)]},
+  {id:'debtasset',sec:'health',icon:'≋',name:'Debt-to-Asset Ratio',desc:'Proporsi utang terhadap total aset dan kekayaan bersih',fields:[fcN('assets','Total aset',120000000),fcN('debt','Total kewajiban / utang',35000000),fcN('targetRate','Target rasio utang pribadi (%)',30,'percent')]},
+  {id:'liquidity30',sec:'health',icon:'♡',name:'30-Day Liquidity Coverage',desc:'Kecukupan dana bebas untuk kewajiban 30 hari mendatang',fields:[fcN('cash','Dana bebas tersedia sekarang',8000000),fcN('income','Pemasukan 30 hari yang diperkirakan',5000000),fcN('essential','Kebutuhan pokok 30 hari',4500000),fcN('debt','Tagihan dan cicilan 30 hari',3500000),fcN('other','Pengeluaran lain terjadwal',1500000)]},
+  {id:'budgetvariance',sec:'health',icon:'▤',name:'Budget Variance',desc:'Bandingkan realisasi pengeluaran dengan pagu anggaran',fields:[fcN('budget','Pagu anggaran periode ini',3000000),fcN('actual','Realisasi pengeluaran',2600000),fcN('planned','Perkiraan pengeluaran tambahan',500000)]},
+  {id:'rentafford',sec:'household',icon:'⌂',name:'Rent Affordability',desc:'Rasio biaya tempat tinggal dan sisa pendapatan bulanan',fields:[fcN('income','Pendapatan bersih / bulan',10000000),fcN('rent','Sewa bulanan',2500000),fcN('utilities','Utilitas dan iuran terkait hunian',600000),fcN('other','Pengeluaran lain / bulan',5000000),fcN('targetRate','Target rasio hunian pribadi (%)',30,'percent')]},
+  {id:'vehiclecost',sec:'household',icon:'◉',name:'Vehicle Ownership Cost',desc:'Biaya kepemilikan kendaraan termasuk depresiasi dan operasional',fields:[fcN('price','Harga beli kendaraan',180000000),fcN('resale','Perkiraan nilai jual akhir',100000000),fcN('years','Lama kepemilikan (tahun)',5,'years'),fcN('fuel','Bahan bakar / bulan',900000),fcN('parking','Parkir dan tol / bulan',350000),fcN('annual','Pajak, asuransi, servis / tahun',8000000)]},
+  {id:'subscriptioncost',sec:'household',icon:'▤',name:'Subscription Cost',desc:'Total biaya langganan tahunan dan potensi penghematan',fields:[fcN('monthly','Total langganan bulanan',400000),fcN('annual','Total langganan tahunan',1200000),fcN('cancelMonthly','Biaya bulanan yang akan dihentikan',150000),fcN('cancelAnnual','Biaya tahunan yang tidak diperpanjang',300000)]},
+  {id:'grocerybudget',sec:'household',icon:'⌂',name:'Grocery Budget',desc:'Konversi belanja mingguan ke anggaran bulanan dan tahunan',fields:[fcN('weekly','Belanja kebutuhan dapur / minggu',450000),fcN('monthly','Belanja rutin tambahan / bulan',250000),fcN('budget','Pagu kebutuhan dapur / bulan',2500000)]},
+  {id:'travelbudget',sec:'household',icon:'✧',name:'Travel Budget Planner',desc:'Perkiraan anggaran perjalanan, cadangan, dan kebutuhan dana',fields:[fcN('people','Jumlah pelancong',2,'count'),fcN('days','Lama perjalanan (hari)',5,'count'),fcN('nights','Jumlah malam menginap',4,'count'),fcN('ticket','Tiket pulang-pergi / orang',1500000),fcN('hotel','Total kamar per malam',500000),fcN('meal','Makan / orang / hari',150000),fcN('transport','Transportasi dan aktivitas (total)',1200000),fcN('buffer','Cadangan biaya tak terduga (%)',10,'percent'),fcN('saved','Dana perjalanan yang tersedia',3000000)]},
+  {id:'loanemi',sec:'planning',icon:'▦',name:'Loan EMI & Total Interest',desc:'Angsuran anuitas tetap, total bunga, dan jadwal pelunasan',fields:[fcN('principal','Pokok pinjaman',35000000),fcN('rate','Bunga nominal / tahun (%)',12,'percent'),fcN('months','Tenor (bulan)',36,'months'),fcN('fees','Biaya awal pinjaman',500000)]},
+  {id:'flatvsreducing',sec:'planning',icon:'⇄',name:'Flat vs Reducing Balance Loan',desc:'Bandingkan bunga flat dan anuitas dari dua penawaran',fields:[fcN('principal','Pokok pinjaman',25000000),fcN('flatRate','Bunga flat / tahun (%)',6,'percent'),fcN('reducingRate','Bunga anuitas / tahun (%)',11,'percent'),fcN('months','Tenor (bulan)',24,'months'),fcN('flatFees','Biaya awal penawaran flat',300000),fcN('reducingFees','Biaya awal penawaran anuitas',300000)]},
+  {id:'inflationpower',sec:'planning',icon:'%',name:'Inflation & Purchasing Power',desc:'Daya beli masa depan dan dana nominal agar daya beli tetap',fields:[fcN('amount','Nilai uang saat ini',10000000),fcN('inflation','Asumsi inflasi / tahun (%)',3.5,'percent'),fcN('years','Horizon (tahun)',10,'years')]},
+  {id:'timetotarget',sec:'planning',icon:'◎',name:'Time to Savings Target',desc:'Estimasi waktu mencapai target dengan setoran bulanan tertentu',fields:[fcN('target','Target tabungan',75000000),fcN('saved','Saldo tabungan saat ini',10000000),fcN('monthly','Setoran / bulan',2000000),fcN('rate','Asumsi return / tahun (%)',4,'percent')]},
+  {id:'coveragegap',sec:'planning',icon:'◇',name:'Insurance Coverage Gap',desc:'Simulasi selisih kebutuhan perlindungan dan dana yang tersedia',fields:[fcN('debts','Kewajiban yang ingin ditutup',80000000),fcN('expense','Kebutuhan hidup tanggungan / bulan',6000000),fcN('months','Periode dukungan (bulan)',60,'months'),fcN('other','Kebutuhan khusus satu kali',30000000),fcN('cash','Aset likuid untuk tujuan ini',50000000),fcN('cover','Manfaat perlindungan yang sudah ada',150000000)]}
 ];
+FC_TOOLS.sort((a,b)=>FC_SECTIONS.findIndex(x=>x[0]===a.sec)-FC_SECTIONS.findIndex(x=>x[0]===b.sec));
 const FC = {active:'compound', filter:'all', search:'', values:Object.create(null), page:1, prefilled:Object.create(null), chart:null};
 const fcTool = () => FC_TOOLS.find(t => t.id === FC.active) || FC_TOOLS[0];
 function fcInit(id) {
@@ -32736,6 +32775,103 @@ function fcCalculate(id,v) {
     case 'retirement':{
       const y=g('retireAge')-g('age'),n=months(y);if(y<=0||y>65||g('withdraw')<=0)throw Error('Usia pensiun harus setelah usia sekarang dan maksimal 65 tahun lagi; tingkat penarikan > 0.');const futureExpense=g('expense')*Math.pow(1+g('inflation')/100,y),target=futureExpense*12/(g('withdraw')/100);const projection=fcFuture(g('saved'),g('monthly'),g('return'),n);return fcResult('Perkiraan target dana saat pensiun',money(target),[['Proyeksi dana terkumpul',money(projection.value)],['Kekurangan dari target',money(Math.max(0,target-projection.value))],['Setoran agar target tercapai',money(fcDeposit(target,g('saved'),g('return'),n))],['Biaya hidup bulanan saat pensiun',money(futureExpense)]],'Tingkat penarikan hanya asumsi perencanaan, bukan jaminan dana akan bertahan sepanjang pensiun.',projection.series);
     }
+    case 'realreturn':{
+      if(g('rate')<=-100||g('inflation')<=-100)throw Error('Return dan inflasi harus lebih dari −100%.');
+      const nominal=g('rate'),tax=Math.max(0,nominal)*g('tax')/100,net=nominal-tax,real=((1+net/100)/(1+g('inflation')/100)-1)*100,value=g('initial')*(1+real/100);
+      return fcResult('Imbal hasil riil setelah pajak',pct(real),[['Return nominal bersih',pct(net)],['Nilai akhir dalam daya beli hari ini',money(value)],['Perubahan daya beli modal',money(value-g('initial'))]],'Pajak efektif hanya diterapkan pada keuntungan nominal positif. Asumsi satu tahun; tidak memasukkan biaya, risiko atau ketentuan pajak spesifik.',[],{analysis:fcInsight_(Math.abs(real)<1e-8?'neutral':real>0?'positive':'warning',real>1e-8?'Daya beli meningkat':real< -1e-8?'Daya beli berkurang':'Daya beli tetap', 'Setelah asumsi pajak dan inflasi, imbal hasil riil '+pct(real)+'. Perubahan daya beli modal setara '+money(value-g('initial'))+' dalam satu tahun.')});
+    }
+    case 'breakeven':{
+      const units=g('shares'),fee=g('sellFee')/100;if(units<=0||fee>=1)throw Error('Jumlah unit harus positif dan biaya jual harus di bawah 100%.');
+      const cost=units*g('buyPrice')+g('buyFee'),threshold=Math.ceil(cost/(units*(1-fee))),net=units*g('current')*(1-fee),gain=net-cost;
+      return fcResult('Harga impas minimum / unit',money(threshold),[['Total modal + biaya beli',money(cost)],['Hasil jual bersih saat ini',money(net)],['Estimasi untung/rugi saat ini',money(gain)]],'Harga impas dibulatkan ke Rupiah ke atas. Belum memasukkan biaya jual tetap, pajak tambahan, atau perubahan harga.',[],{analysis:fcInsight_(Math.abs(gain)<.005?'neutral':gain>0?'positive':'warning',gain>.005?'Di atas titik impas':gain<-.005?'Belum impas':'Tepat impas','Pada harga jual input '+money(g('current'))+', estimasi '+(gain>=0?'keuntungan':'kerugian')+' bersih '+money(Math.abs(gain))+'. Harga impas minimum '+money(threshold)+' per unit.')});
+    }
+    case 'bondyield':{
+      const face=g('face'),price=g('price'),years=g('years');if(face<=0||price<=0||years<=0||!Number.isInteger(years)||g('rate')<0)throw Error('Nilai nominal, harga beli, dan sisa tenor tahun bulat harus positif; kupon tidak boleh negatif.');
+      const gross=face*g('rate')/100,net=gross*(1-g('tax')/100),yieldNet=net/price*100,redemption=face-price,total=net*years+redemption;
+      return fcResult('Current yield kupon bersih',pct(yieldNet),[['Kupon bersih per tahun',money(net)],['Selisih pokok saat pelunasan',money(redemption)],['Total estimasi laba/rugi hingga jatuh tempo',money(total)]],'Current yield adalah kupon bersih tahunan / harga beli, bukan yield to maturity. Asumsi kupon dibayar penuh, obligasi dilunasi pada nilai nominal, tanpa reinvestasi, gagal bayar atau biaya tambahan.',[],{analysis:fcInsight_(total>0?'positive':total<0?'warning':'neutral',total>0?'Arus kupon dan pokok positif':total<0?'Estimasi hasil total negatif':'Estimasi hasil total impas','Kupon bersih '+money(net)+' per tahun, dengan selisih pokok '+money(redemption)+'. Total hasil nominal tanpa diskonto adalah '+money(total)+', apabila penerbit memenuhi kewajibannya.')});
+    }
+    case 'depositinterest':{
+      const n=g('months');if(n<=0||g('initial')<=0||g('rate')<0)throw Error('Pokok dan tenor harus positif; bunga deposito tidak boleh negatif.');
+      const gross=g('initial')*g('rate')/100*n/12,tax=gross*g('tax')/100,net=gross-tax-g('fees'),value=g('initial')+net;
+      return fcResult('Hasil deposito bersih',money(net),[['Bunga bruto',money(gross)],['Asumsi potongan pajak',money(tax)],['Nilai akhir setelah biaya',money(value)]],'Bunga sederhana secara prorata, tanpa perpanjangan otomatis atau bunga majemuk; pajak dan biaya mengikuti input pengguna.',[],{analysis:fcInsight_(net>0?'positive':net<0?'warning':'neutral',net>0?'Bunga bersih positif':net<0?'Biaya melebihi bunga':'Hasil bersih nol','Untuk '+fcValue(n)+' bulan, nilai akhir diperkirakan '+money(value)+'. Selisih terhadap pokok adalah '+money(net)+', setelah asumsi pajak dan biaya.')});
+    }
+    case 'fxspread':{
+      const bank=g('bankRate'),ref=g('refRate'),available=g('budget')-g('fees');if(bank<=0||ref<=0)throw Error('Kedua kurs harus lebih dari nol.');if(available<0)throw Error('Biaya tetap tidak boleh melebihi dana penukaran.');
+      const units=available/bank,benchmark=g('budget')/ref,spread=(bank/ref-1)*100,diff=benchmark-units;
+      return fcResult('Valuta yang diterima',fcValue(units)+' unit',[['Spread kurs terhadap referensi',pct(spread)],['Valuta pada kurs referensi tanpa biaya',fcValue(benchmark)+' unit'],['Selisih setara nilai referensi',money(diff*ref)]],'Simulasi membeli satu jenis mata uang asing; harga kurs dalam Rupiah per unit. Tidak mengambil kurs real-time; pecahan aktual dapat berbeda.',[],{analysis:fcInsight_(diff>.005?'warning':diff<-.005?'positive':'neutral',diff>.005?'Valuta lebih sedikit dibanding referensi':diff<-.005?'Valuta lebih banyak dibanding referensi':'Setara referensi','Dana setelah biaya tetap '+money(available)+' menghasilkan '+fcValue(units)+' unit valuta; selisih terhadap pembanding tanpa biaya adalah '+fcValue(diff)+' unit.')});
+    }
+    case 'savingrate':{
+      if(g('income')<=0)throw Error('Pendapatan bersih harus lebih dari nol.');
+      const surplus=g('income')-g('expense'),ratio=surplus/g('income')*100,target=g('income')*g('targetRate')/100,gap=target-surplus;
+      return fcResult('Rasio surplus / tabungan',pct(ratio),[['Surplus arus kas bulanan',money(surplus)],['Target tabungan bulanan',money(target)],['Kekurangan terhadap target',money(Math.max(0,gap))]],'Surplus diasumsikan dapat disisihkan. Pengeluaran harus memasukkan seluruh biaya termasuk cicilan; target adalah input pribadi, bukan standar resmi.',[],{analysis:fcInsight_(surplus<0?'warning':gap<=.005?'positive':'neutral',surplus<0?'Arus kas defisit':gap<=.005?'Target rasio tercapai':'Target belum tercapai','Surplus bulanan '+money(surplus)+' setara '+pct(ratio)+' pendapatan. '+(gap>.005?'Masih ada selisih '+money(gap)+' dari target pribadi.':'Surplus memenuhi target pribadi '+pct(g('targetRate'))+'.'))});
+    }
+    case 'runway':{
+      const burn=g('expense')-g('income'),cash=g('cash'),duration=burn>0?cash/burn:null,series=[];
+      if(burn>0){const horizon=Math.min(720,Math.ceil(duration));series.push({x:0,y:cash});for(let i=12;i<horizon;i+=12)series.push({x:i/12,y:Math.max(0,cash-i*burn)});if(horizon>0)series.push({x:horizon/12,y:Math.max(0,cash-horizon*burn)});}
+      return fcResult('Estimasi ketahanan kas',burn>0?fcValue(duration)+' bulan':'Tidak ada pengurasan kas',[['Kas awal',money(cash)],['Arus kas bersih per bulan',money(-burn)],['Defisit yang ditutup kas',money(Math.max(0,burn))]],'Arus masuk dan keluar diasumsikan konstan. Jika tidak ada defisit, model tidak menetapkan tanggal kas habis.',series,{analysis:fcInsight_(burn>0?'warning':burn<0?'positive':'neutral',burn>0?'Kas terpakai setiap bulan':burn<0?'Kas bertambah dalam simulasi':'Arus kas seimbang',burn>0?'Defisit '+money(burn)+' per bulan berarti kas '+money(cash)+' dapat menutup sekitar '+fcValue(duration)+' bulan, jika pola tidak berubah.':'Pendapatan '+money(g('income'))+' dan pengeluaran '+money(g('expense'))+' tidak menghasilkan defisit bulanan pada simulasi ini.')});
+    }
+    case 'debtasset':{
+      if(g('assets')<=0)throw Error('Total aset harus lebih dari nol.');
+      const ratio=g('debt')/g('assets')*100,net=g('assets')-g('debt'),gap=Math.max(0,g('debt')-g('assets')*g('targetRate')/100);
+      return fcResult('Rasio utang terhadap aset',pct(ratio),[['Kekayaan bersih',money(net)],['Target rasio pribadi',pct(g('targetRate'))],['Utang di atas target jika aset tetap',money(gap)]],'Rasio memakai nilai aset dan utang yang dimasukkan, bukan penilaian kredit atau nilai likuidasi. Target rasio ditentukan pengguna.',[],{analysis:fcInsight_(net<0?'warning':gap>.005?'neutral':'positive',net<0?'Utang melebihi aset':gap>.005?'Rasio di atas target pribadi':'Rasio dalam target pribadi','Rasio utang '+pct(ratio)+' dengan kekayaan bersih '+money(net)+'. '+(gap>.005?'Selisih utang terhadap target pribadi '+money(gap)+' jika total aset tetap.':'Rasio tidak melebihi '+pct(g('targetRate'))+'.'))});
+    }
+    case 'liquidity30':{
+      const needs=g('essential')+g('debt')+g('other'),available=g('cash')+g('income'),margin=available-needs,without=g('cash')-needs;
+      return fcResult('Proyeksi dana tersisa 30 hari',money(margin),[['Kebutuhan total 30 hari',money(needs)],['Dana + perkiraan pemasukan',money(available)],['Sisa tanpa pemasukan mendatang',money(without)],['Rasio cakupan',needs>0?pct(available/needs*100):'Tidak ada kewajiban']],'Pemasukan mendatang belum pasti diterima. Model tidak mempertimbangkan urutan jatuh tempo harian atau dana yang dikunci.',[],{analysis:fcInsight_(margin<0?'warning':without<0?'neutral':'positive',margin<0?'Potensi kekurangan dana':without<0?'Bergantung pemasukan mendatang':'Dana saat ini mencukupi',margin<0?'Ada kekurangan '+money(-margin)+' bahkan jika pemasukan yang diasumsikan diterima.':without<0?'Proyeksi sisa '+money(margin)+', tetapi tanpa pemasukan mendatang terdapat kekurangan '+money(-without)+'.':'Dana bebas menutup kebutuhan total '+money(needs)+' tanpa mengandalkan pemasukan mendatang.')});
+    }
+    case 'budgetvariance':{
+      const total=g('actual')+g('planned'),remaining=g('budget')-total;
+      return fcResult('Proyeksi sisa anggaran',money(remaining),[['Sisa pagu saat ini',money(g('budget')-g('actual'))],['Proyeksi realisasi akhir',money(total)],['Persentase penggunaan proyeksi',g('budget')>0?pct(total/g('budget')*100):'Pagu nol']],'Anggaran merupakan pagu rencana; angka tambahan adalah estimasi, bukan transaksi yang sudah dibukukan.',[],{analysis:fcInsight_(remaining<0?'warning':remaining>0?'positive':'neutral',remaining<0?'Proyeksi melampaui pagu':remaining>0?'Masih dalam pagu':'Pagu terpakai tepat','Realisasi ditambah rencana mencapai '+money(total)+'. '+(remaining<0?'Proyeksi melampaui pagu sebesar '+money(-remaining)+'.':remaining>0?'Perkiraan sisa pagu '+money(remaining)+'.':'Tidak ada sisa pagu berdasarkan input saat ini.'))});
+    }
+    case 'rentafford':{
+      if(g('income')<=0)throw Error('Pendapatan bersih harus lebih dari nol.');
+      const housing=g('rent')+g('utilities'),ratio=housing/g('income')*100,remain=g('income')-housing-g('other'),gap=housing-g('income')*g('targetRate')/100;
+      return fcResult('Rasio biaya hunian',pct(ratio),[['Total biaya hunian / bulan',money(housing)],['Sisa pendapatan setelah semua biaya',money(remain)],['Selisih terhadap target biaya hunian',money(gap)]],'Target rasio hunian merupakan batas pribadi, bukan syarat kelayakan resmi. Tidak termasuk biaya pindahan/uang jaminan jika tidak diinput.',[],{analysis:fcInsight_(remain<0?'warning':gap>0?'neutral':'positive',remain<0?'Anggaran bulanan defisit':gap>0?'Biaya hunian di atas target':'Biaya hunian dalam target','Hunian menggunakan '+pct(ratio)+' pendapatan. Setelah pengeluaran lain, sisa bulanan '+money(remain)+'. Target pribadi adalah '+pct(g('targetRate'))+'.')});
+    }
+    case 'vehiclecost':{
+      const y=g('years');if(y<=0)throw Error('Durasi kepemilikan harus lebih dari nol.');
+      const op=g('fuel')+g('parking')+g('annual')/12,depreciation=(g('price')-g('resale'))/(y*12),monthly=op+depreciation;
+      return fcResult('Biaya kepemilikan rata-rata / bulan',money(monthly),[['Biaya operasional / bulan',money(op)],['Depresiasi / bulan (estimasi)',money(depreciation)],['Total biaya bersih selama kepemilikan',money(monthly*y*12)]],'Model menggunakan depresiasi garis lurus dan nilai jual akhir asumsi; belum memasukkan bunga kredit, risiko perbaikan besar, atau biaya peluang.',[],{analysis:fcInsight_('neutral',depreciation<0?'Asumsi nilai jual lebih tinggi':'Estimasi biaya kendaraan','Biaya operasional '+money(op)+' per bulan dan '+(depreciation<0?'kenaikan nilai asumsi '+money(-depreciation):'depresiasi '+money(depreciation))+' menghasilkan biaya bersih rata-rata '+money(monthly)+' per bulan.')});
+    }
+    case 'subscriptioncost':{
+      if(g('cancelMonthly')>g('monthly')||g('cancelAnnual')>g('annual'))throw Error('Biaya langganan yang dihentikan tidak boleh melebihi total langganan terkait.');
+      const before=g('monthly')*12+g('annual'),saved=g('cancelMonthly')*12+g('cancelAnnual'),after=before-saved;
+      return fcResult('Potensi penghematan tahunan',money(saved),[['Biaya tahunan saat ini',money(before)],['Biaya tahunan setelah penghentian',money(after)],['Penghematan rata-rata / bulan',money(saved/12)]],'Asumsi penghentian berlaku untuk 12 bulan penuh tanpa denda atau refund; tidak mengubah langganan aktual.',[],{analysis:fcInsight_(saved>0?'positive':'neutral',saved>0?'Potensi biaya berkurang':'Belum ada penghematan','Biaya tahunan berubah dari '+money(before)+' menjadi '+money(after)+'. '+(saved>0?'Selisih penghematan '+money(saved)+' jika skenario dijalankan penuh selama setahun.':'Tidak ada biaya yang dihentikan dalam skenario ini.'))});
+    }
+    case 'grocerybudget':{
+      const monthly=g('weekly')*52/12+g('monthly'),gap=g('budget')-monthly;
+      return fcResult('Estimasi belanja dapur / bulan',money(monthly),[['Estimasi per tahun',money(monthly*12)],['Pagu bulanan',money(g('budget'))],['Sisa / selisih pagu',money(gap)]],'Rata-rata 52 minggu / 12 bulan; jumlah minggu dalam bulan tertentu dan harga bahan makanan dapat berbeda.',[],{analysis:fcInsight_(gap<0?'warning':gap>0?'positive':'neutral',gap<0?'Estimasi melebihi pagu':gap>0?'Estimasi dalam pagu':'Pagu seimbang','Rata-rata belanja bulanan '+money(monthly)+'. '+(gap<0?'Selisih di atas pagu '+money(-gap)+'.':gap>0?'Sisa pagu estimasi '+money(gap)+'.':'Estimasi sama dengan pagu bulanan.'))});
+    }
+    case 'travelbudget':{
+      if(g('people')<=0||g('days')<=0||g('nights')>g('days'))throw Error('Jumlah orang dan hari harus positif; malam menginap tidak boleh melebihi hari perjalanan.');
+      const base=g('people')*(g('ticket')+g('days')*g('meal'))+g('nights')*g('hotel')+g('transport'),reserve=base*g('buffer')/100,total=base+reserve,gap=total-g('saved');
+      return fcResult('Total estimasi anggaran perjalanan',money(total),[['Biaya dasar',money(base)],['Cadangan',money(reserve)],['Biaya rata-rata per orang',money(total/g('people'))],['Dana tambahan diperlukan',money(Math.max(0,gap))]],'Harga tiket, kamar, makanan, dan aktivitas mengikuti input; cadangan adalah asumsi, bukan jaminan biaya akhir.',[],{analysis:fcInsight_(gap>0?'neutral':'positive',gap>0?'Dana perjalanan belum penuh':'Dana estimasi tercukupi','Total rencana '+money(total)+' termasuk cadangan '+money(reserve)+'. '+(gap>0?'Masih perlu '+money(gap)+' dana tambahan.':'Dana yang diinput menutup anggaran dengan sisa '+money(-gap)+'.'))});
+    }
+    case 'loanemi':{
+      const n=g('months'),principal=g('principal'),r=g('rate');if(n<=0||principal<=0)throw Error('Pokok pinjaman dan tenor harus positif.');
+      if(r<0)throw Error('Bunga pinjaman tidak boleh negatif.');
+      const payment=fcPmt(principal,r,n),interest=payment*n-principal,cost=interest+g('fees'),series=[{x:0,y:principal}];let remain=principal;
+      for(let i=1;i<=n;i++){remain=Math.max(0,remain*(1+r/1200)-payment);if(i%12===0||i===n)series.push({x:i/12,y:remain});}
+      return fcResult('Angsuran tetap / bulan',money(payment),[['Total bunga',money(interest)],['Total biaya di luar pokok',money(cost)],['Total uang dibayarkan',money(principal+cost)]],'Anuitas bulanan dengan bunga nominal tahunan dibagi 12; biaya awal dibayar terpisah. Belum mencakup denda, asuransi atau perubahan bunga.',series,{analysis:fcInsight_(cost>0?'neutral':'positive',cost>0?'Pinjaman memiliki biaya tambahan':'Tidak ada bunga atau biaya','Angsuran simulasi '+money(payment)+' selama '+fcValue(n)+' bulan. Total bunga dan biaya awal sebesar '+money(cost)+', di luar pokok '+money(principal)+'.')});
+    }
+    case 'flatvsreducing':{
+      const p=g('principal'),n=g('months');if(p<=0||n<=0)throw Error('Pokok dan tenor harus positif.');
+      const flatInterest=p*g('flatRate')/100*n/12,flatPay=(p+flatInterest)/n,redPay=fcPmt(p,g('reducingRate'),n),flatTotal=p+flatInterest+g('flatFees'),redTotal=redPay*n+g('reducingFees'),diff=flatTotal-redTotal;
+      return fcResult('Selisih total biaya flat − anuitas',money(diff),[['Angsuran flat / bulan',money(flatPay)],['Angsuran anuitas / bulan',money(redPay)],['Total pembayaran flat + biaya',money(flatTotal)],['Total pembayaran anuitas + biaya',money(redTotal)]],'Bunga flat dihitung atas pokok awal, anuitas atas saldo menurun; biaya awal dibayar terpisah. Selisih positif berarti anuitas lebih rendah secara nominal pada asumsi ini.',[],{analysis:fcInsight_('neutral',Math.abs(diff)<.005?'Biaya nominal setara':diff>0?'Anuitas lebih rendah dalam simulasi':'Flat lebih rendah dalam simulasi','Selisih total pembayaran '+money(Math.abs(diff))+'. '+(Math.abs(diff)<.005?'Kedua skenario menghasilkan total yang sama.':'Perbandingan hanya berdasarkan bunga, tenor, dan biaya yang dimasukkan; bukan penilaian kredit atau rekomendasi produk.'))});
+    }
+    case 'inflationpower':{
+      const factor=Math.pow(1+g('inflation')/100,g('years')),need=g('amount')*factor,real=g('amount')/factor,change=real-g('amount');
+      return fcResult('Dana masa depan agar daya beli tetap',money(need),[['Daya beli uang yang tidak bertambah',money(real)],['Perubahan daya beli',money(change)],['Tambahan nominal yang diperlukan',money(need-g('amount'))]],'Menggunakan tingkat inflasi konstan per tahun. Nilai riil dinyatakan dalam Rupiah daya beli saat ini; inflasi aktual dapat berbeda.',[],{analysis:fcInsight_(change<-.005?'warning':change>.005?'positive':'neutral',change<-.005?'Daya beli uang menurun':change>.005?'Daya beli uang meningkat':'Daya beli tetap','Dalam '+fcValue(g('years'))+' tahun, nominal '+money(g('amount'))+' memiliki daya beli setara '+money(real)+' hari ini. Untuk daya beli semula diperlukan '+money(need)+'.')});
+    }
+    case 'timetotarget':{
+      const target=g('target'),saved=g('saved'),deposit=g('monthly'),monthlyRate=g('rate')/1200;let value=saved,n=0,series=[{x:0,y:saved}],reached=saved>=target;
+      for(;!reached&&n<720;){n++;value=value*(1+monthlyRate)+deposit;if(n%12===0||value>=target||n===720)series.push({x:n/12,y:value});reached=value>=target;}
+      return fcResult('Estimasi waktu mencapai target',reached?(n===0?'Sudah tercapai':Math.floor(n/12)+' tahun '+n%12+' bulan'):'Tidak tercapai ≤ 60 tahun',[['Saldo pada akhir simulasi',money(value)],['Target tabungan',money(target)],['Kekurangan pada akhir simulasi',money(Math.max(0,target-value))],['Estimasi tanggal tercapai',reached?fcDateMonths(n):'Tidak tersedia']],'Return nominal tahunan dibagi 12 dan setoran di akhir bulan; simulasi dibatasi 720 bulan, tanpa biaya atau penarikan.',series,{analysis:fcInsight_(reached?'positive':'warning',n===0?'Target sudah tercapai':reached?'Target tercapai dalam simulasi':'Target belum tercapai',n===0?'Saldo awal '+money(saved)+' telah menutup target '+money(target)+'.':reached?'Dengan setoran '+money(deposit)+' per bulan dan asumsi return '+pct(g('rate'))+', target tercapai pada bulan ke-'+n+'.':'Asumsi saat ini belum mencapai target dalam 60 tahun; kekurangan akhir '+money(Math.max(0,target-value))+'.')});
+    }
+    case 'coveragegap':{
+      const needs=g('debts')+g('expense')*g('months')+g('other'),available=g('cash')+g('cover'),gap=needs-available;
+      return fcResult('Kekurangan perlindungan simulasi',money(Math.max(0,gap)),[['Total kebutuhan skenario',money(needs)],['Dana + manfaat yang diasumsikan',money(available)],['Selisih cakupan',money(-gap)]],'Estimasi berbasis skenario kebutuhan, bukan rekomendasi polis. Manfaat aktual bergantung pada kondisi polis dan ahli waris; tidak memperhitungkan pajak, inflasi atau manfaat tidak terjamin.',[],{analysis:fcInsight_(gap>0?'warning':'positive',gap>0?'Ada selisih perlindungan':'Kebutuhan simulasi tercukupi','Kebutuhan '+money(needs)+' dibandingkan dana dan manfaat '+money(available)+'. '+(gap>0?'Selisih kebutuhan '+money(gap)+'.':'Cakupan simulasi lebih tinggi '+money(-gap)+'.'))});
+    }
   }
   throw Error('Kalkulator tidak ditemukan.');
 }
@@ -32743,7 +32879,7 @@ function fcCalculate(id,v) {
 const FN36_TONES={invest:'iris',health:'mint',household:'sand',planning:'sky'};
 const FN36_LABELS={all:'Semua',invest:'Investasi',health:'Kesehatan',household:'Rumah tangga',planning:'Perencanaan'};
 const FN36_ICONS={invest:'investments',health:'health',household:'pockets',planning:'goals'};
-const FN36_PREFILL={compound:['initial','monthly'],dca:['initial','monthly'],healthscore:['income','expense'],emergency:['essentials'],dti:['income'],freedom:['expense'],networth:['assets','debt','monthly'],budget:['primary'],family:['saved'],wedding:['saved'],education:['saved'],savings:['saved'],retirement:['saved','monthly']};
+const FN36_PREFILL={compound:['initial','monthly'],dca:['initial','monthly'],healthscore:['income','expense'],emergency:['essentials'],dti:['income'],freedom:['expense'],networth:['assets','debt','monthly'],budget:['primary'],family:['saved'],wedding:['saved'],education:['saved'],savings:['saved'],retirement:['saved','monthly'],savingrate:['income','expense'],debtasset:['assets','debt']};
 const FN36_PAGE_SIZE=5;
 const fn36Icon_=(t)=>'<span class="fn36-icon">'+finoraNavIcon_(FN36_ICONS[t]||t||'calculators','◇')+'</span>';
 const fn36Head_=(icon,title,sub='')=>'<div class="fn36-head">'+fn36Icon_(icon)+'<div><h2>'+esc(title)+'</h2>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></div>';
@@ -32768,8 +32904,8 @@ function fcPage(){
  '<aside class="fn36-note">'+fn36Icon_('reports')+'<div><b>Asumsi & privasi simulasi</b><p>Parameter awal adalah contoh, bukan rekomendasi atau data aktual. Simulasi nominal tidak menjamin hasil keuangan. Nilai dan asumsi dapat diubah; hasil tidak otomatis diposting ke pembukuan Finora. Periksa biaya, pajak, inflasi, serta risiko yang belum dimodelkan.</p></div></aside></div>';
 }
 function fn36Workbench_(){
- const t=fcTool(),v=fcInit(t.id),allowed=FN36_PREFILL[t.id]||[],info=FC.prefilled[t.id];
- return '<header class="fn36-work-head">'+fn36Icon_(t.sec)+'<div><span>'+esc(FN36_LABELS[t.sec])+'</span><h2>'+esc(t.name)+'</h2><p>'+esc(t.desc)+'</p></div>'+fn36Button_('Reset contoh','data-fc-reset')+'</header><div class="fn36-work-grid"><article class="fn36-panel fn36-form">'+fn36Head_('transactions','Parameter simulasi',t.fields.length+' parameter · isi sesuai kebutuhan')+'<div class="fn36-fields">'+t.fields.map(f=>fcInputHtml(f,v)).join('')+'</div><div class="fn36-form-actions">'+fn36Button_('Isi dari Finora','data-fc-prefill',false,!allowed.length)+fn36Button_('Salin hasil','data-fc-copy',true)+fn36Button_('Ekspor CSV','data-fc-export')+'</div><div class="fn36-form-note" id="fn36PrefillInfo">'+esc(info||(!allowed.length?'Kalkulator ini memakai parameter manual; tidak ada parameter prefill yang tersedia.':'Contoh awal dapat diubah. Isi dari Finora hanya mengambil parameter yang relevan; tinjau ulang nominal dan alokasinya.'))+'</div></article><article class="fn36-panel fn36-result" id="fc-result" aria-live="polite" aria-atomic="true">'+fcResultHtml()+'</article></div>';
+ const t=fcTool(),v=fcInit(t.id),allowed=FN36_PREFILL[t.id]||[],info=FC.prefilled[t.id],outcome=fn36Outcome_();
+ return '<header class="fn36-work-head">'+fn36Icon_(t.sec)+'<div><span>'+esc(FN36_LABELS[t.sec])+'</span><h2>'+esc(t.name)+'</h2><p>'+esc(t.desc)+'</p></div>'+fn36Button_('Reset contoh','data-fc-reset')+'</header><div class="fn36-work-grid"><article class="fn36-panel fn36-form">'+fn36Head_('transactions','Parameter simulasi',t.fields.length+' parameter · isi sesuai kebutuhan')+'<div class="fn36-fields">'+t.fields.map(f=>fcInputHtml(f,v)).join('')+'</div><div class="fn36-form-actions">'+fn36Button_('Isi dari Finora','data-fc-prefill',false,!allowed.length)+fn36Button_('Salin hasil','data-fc-copy',true)+fn36Button_('Ekspor CSV','data-fc-export')+'</div><div class="fn36-form-note" id="fn36PrefillInfo">'+esc(info||(!allowed.length?'Kalkulator ini memakai parameter manual; tidak ada parameter prefill yang tersedia.':'Contoh awal dapat diubah. Isi dari Finora hanya mengambil parameter yang relevan; tinjau ulang nominal dan alokasinya.'))+'</div><div class="fn36-insight-slot" id="fn36Analysis" aria-live="polite" aria-atomic="true">'+fn36InsightHtml_(outcome)+'</div></article><article class="fn36-panel fn36-result" id="fc-result" aria-live="polite" aria-atomic="true">'+fcResultHtml(outcome)+'</article></div>';
 }
 const FN36_UNITS={percent:'%',years:'tahun',months:'bulan',count:'unit'};
 function fcInputHtml(field,v){
@@ -32783,16 +32919,114 @@ function fcSeriesSvg(result){
  const all=[...points,...second],xmin=Math.min(...all.map(p=>p.x)),xmax=Math.max(...all.map(p=>p.x)),min=Math.min(0,...all.map(p=>p.y)),max=Math.max(1,...all.map(p=>p.y)),range=max-min||1,w=560,h=180,pad=14;
  const sx=x=>pad+(x-xmin)/(xmax-xmin||1)*(w-2*pad),sy=y=>h-pad-(y-min)/range*(h-2*pad),coords=ps=>ps.map(p=>[sx(p.x).toFixed(2),sy(p.y).toFixed(2)]),path=cs=>cs.map((p,i)=>(i?'L':'M')+p.join(' ')).join(' ');
  const c=coords(points),p=path(c),base=sy(0).toFixed(2),area=p+' L'+c.at(-1)[0]+' '+base+' L'+c[0][0]+' '+base+' Z',c2=coords(second),last=c.at(-1),last2=c2.at(-1);
- const aLabel=FC.active==='rentbuy'?'Skenario beli':FC.active==='mortgage'||FC.active==='payoff'?'Sisa pokok':FC.active==='education'?'Biaya tahunan':FC.active==='living'?'Biaya bulanan':'Nilai simulasi',bLabel='Skenario sewa';
+ const aLabel=FC.active==='rentbuy'?'Skenario beli':['mortgage','payoff','loanemi'].includes(FC.active)?'Sisa pokok':FC.active==='runway'?'Sisa kas':FC.active==='timetotarget'?'Saldo tabungan':FC.active==='education'?'Biaya tahunan':FC.active==='living'?'Biaya bulanan':'Nilai simulasi',bLabel='Skenario sewa';
  return '<div class="fn36-chart" role="img" aria-label="'+esc(aLabel+' dari '+fcMoney(points[0].y)+' menjadi '+fcMoney(points.at(-1).y)+(second.length?' dan '+bLabel+' '+fcMoney(second.at(-1).y):''))+'"><div class="fn36-chart-head"><b>'+esc(FC.active==='rentbuy'?'Perbandingan nilai akhir':'Perjalanan simulasi')+'</b><small>'+esc(fcValue(xmin)+'–'+fcValue(xmax)+' tahun')+'</small></div><svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fn36ChartArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9872cb" stop-opacity=".42"/><stop offset="100%" stop-color="#9872cb" stop-opacity=".04"/></linearGradient></defs>'+[0,.25,.5,.75,1].map(t=>'<line x1="'+pad+'" x2="'+(w-pad)+'" y1="'+(pad+t*(h-2*pad))+'" y2="'+(pad+t*(h-2*pad))+'" stroke="#c3b8dc" stroke-opacity=".45" stroke-dasharray="3 5"/>').join('')+'<line x1="'+pad+'" x2="'+(w-pad)+'" y1="'+base+'" y2="'+base+'" stroke="#8d82a5" stroke-opacity=".55"/><path d="'+area+'" fill="url(#fn36ChartArea)"/><path d="'+p+'" fill="none" stroke="#8560b5" stroke-width="3.1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>'+(second.length?'<path d="'+path(c2)+'" fill="none" stroke="#2b9282" stroke-width="2.7" vector-effect="non-scaling-stroke" stroke-linecap="round"/><circle cx="'+last2[0]+'" cy="'+last2[1]+'" r="3.8" fill="#2b9282"/>':'')+'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="3.8" fill="#8560b5"/></svg><div class="fn36-chart-legend"><span><i></i>'+esc(aLabel)+'</span>'+(second.length?'<span><i class="fn36-alt-dot"></i>'+bLabel+'</span>':'')+'</div><div class="fn36-chart-values"><div><small>Awal · '+esc(aLabel)+'</small><b>'+esc(fcMoney(points[0].y))+'</b></div><div><small>Akhir · '+esc(aLabel)+'</small><b>'+esc(fcMoney(points.at(-1).y))+'</b></div>'+(second.length?'<div><small>Awal · '+bLabel+'</small><b>'+esc(fcMoney(second[0].y))+'</b></div><div><small>Akhir · '+bLabel+'</small><b>'+esc(fcMoney(second.at(-1).y))+'</b></div>':'')+'</div></div>';
 }
-function fcResultHtml(){
- let r;try{r=fn36Result_();}catch(err){return '<div class="fn36-result-head">'+fn36Icon_('risk')+'<div><h2>Hasil simulasi</h2><p>Periksa parameter.</p></div></div><div class="fn36-error" role="status"><span>!</span><div><b>Perhitungan belum dapat dilakukan</b><p>'+esc(err.message)+'</p></div></div>';}
+/* Dynamic, local interpretation. Never writes to the ledger or changes assumptions. */
+function fcInsight_(tone,title,text){return {tone,title,text};}
+function fcAnalysis_(id,v,r){
+ if(r.analysis)return r.analysis;
+ const g=k=>fcGet(v,k),money=fcMoney,pct=fcPct,value=fcValue,stat=label=>r.stats.find(x=>x[0]===label)?.[1]||'—',last=r.series?.at(-1)?.y,first=r.series?.[0]?.y;
+ const direction=(n,positive,negative,neutral,text)=>fcInsight_(n>.005?'positive':n<-.005?'warning':'neutral',n>.005?positive:n<-.005?negative:neutral,text);
+ switch(id){
+ case 'compound':case 'dca':{
+   const paid=g('initial')+g('monthly')*Math.round(g('years')*12),gain=last-paid;
+   return direction(gain,'Pertumbuhan positif dalam simulasi','Nilai akhir di bawah total setoran','Nilai akhir setara total setoran','Total setoran '+money(paid)+' diproyeksikan menjadi '+r.main+'. '+(gain>.005?'Estimasi pertumbuhan '+money(gain)+'.':gain<-.005?'Estimasi penurunan dari setoran '+money(-gain)+'.':'Tidak ada pertumbuhan nilai dibanding setoran pada asumsi ini.'));
+ }
+ case 'roi':{
+   const gain=g('final')-g('fees')-g('initial');
+   return direction(gain,'Investasi menghasilkan keuntungan','Investasi mengalami kerugian','Investasi berada di titik impas','Setelah biaya, '+(gain>=0?'keuntungan':'kerugian')+' bersih '+money(Math.abs(gain))+', ROI '+stat('ROI')+' dan CAGR '+stat('CAGR')+' selama '+value(g('years'))+' tahun.');
+ }
+ case 'portfolio':{
+   const rows=r.rows||[],delta=rows.reduce((s,x)=>s+Math.max(0,x.delta),0),changed=rows.filter(x=>Math.abs(x.delta)>=.5).length;
+   return fcInsight_(changed?'neutral':'positive',changed?'Alokasi berbeda dari target':'Alokasi sesuai target',changed?changed+' kelompok aset berbeda dari bobot target. Total penyesuaian satu arah sekitar '+money(delta)+' sebelum biaya dan pajak.':'Bobot kelima kelompok aset sudah sesuai target yang dimasukkan, dalam toleransi pembulatan.');
+ }
+ case 'dividend':{
+   const net=g('shares')*g('perShare')*g('frequency')*(1-g('tax')/100);
+   return fcInsight_(net>0?'positive':'neutral',net>0?'Estimasi pendapatan dividen positif':'Tidak ada dividen bersih','Dengan '+value(g('frequency'))+' pembayaran setahun, estimasi dividen bersih '+money(net)+' atau '+stat('Per pembayaran bersih')+' per pembayaran; besaran aktual tidak dijamin.');
+ }
+ case 'healthscore':{
+   const surplus=g('income')-g('expense'),score=r.score,cover=g('emergency')/g('expense');
+   const tone=surplus<0?'warning':score>=80?'positive':score>=60?'neutral':'warning';
+   return fcInsight_(tone,surplus<0?'Arus kas defisit':score>=80?'Indikator internal relatif kuat':score>=60?'Indikator internal menengah':'Indikator internal relatif rendah','Skor simulasi '+score+'/100, surplus '+money(surplus)+' per bulan dan dana darurat sekitar '+value(cover)+' bulan. Ini kategori skala internal, bukan skor kredit atau evaluasi profesional.');
+ }
+ case 'emergency':{
+   const gap=Math.max(0,g('essentials')*g('months')-g('current'));
+   return fcInsight_(gap===0?'positive':g('saving')===0?'warning':'neutral',gap===0?'Target dana darurat tercapai':g('saving')===0?'Target belum tercapai; setoran nol':'Dana darurat masih dalam proses',gap===0?'Dana yang diinput telah mencapai target '+r.main+'.':'Kekurangan dana '+money(gap)+'. '+(g('saving')>0?'Dengan setoran bulanan input, estimasi tercapai: '+stat('Estimasi tercapai')+'.':'Tanpa tambahan dana, kekurangan ini tidak tertutup dalam model.'));
+ }
+ case 'dti':{
+   const after=(g('debt')+g('newDebt'))/g('income')*100,remaining=g('income')-g('debt')-g('newDebt');
+   return fcInsight_(after>=100?'warning':after===0?'positive':'neutral',after>=100?'Cicilan menyerap seluruh atau lebih dari pendapatan':g('newDebt')>0?'Rasio cicilan meningkat':'Tidak ada tambahan cicilan','DTI berubah dari '+stat('DTI saat ini')+' menjadi '+r.main+'. Sisa pendapatan setelah cicilan '+money(remaining)+', belum dikurangi kebutuhan hidup.');
+ }
+ case 'freedom':{
+   return fcInsight_('neutral',g('expense')===0?'Biaya hidup diinput nol':'Estimasi target aset produktif','Pada asumsi periode '+value(g('years'))+' tahun, kebutuhan bulanan diproyeksikan '+stat('Biaya hidup bulanan masa depan')+'. Target aset '+r.main+' bergantung pada tingkat penarikan '+pct(g('withdraw'))+' dan bukan jaminan.');
+ }
+ case 'networth':{
+   const gain=last-first;
+   return fcInsight_(last<0?'warning':gain>.005?'positive':gain<-.005?'warning':'neutral',last<0?'Proyeksi kekayaan bersih negatif':gain>.005?'Proyeksi kekayaan bersih bertumbuh':gain<-.005?'Proyeksi kekayaan bersih menurun':'Proyeksi kekayaan bersih tetap','Kekayaan bersih berubah dari '+money(first)+' menjadi '+r.main+'; selisih '+money(gain)+'. Perhitungan menggunakan saldo utang yang diasumsikan tetap.');
+ }
+ case 'budget':{
+   const income=g('primary')+g('secondary'),spent=['housing','food','utilities','transport','children','debt','savings'].reduce((s,k)=>s+g(k),0),remain=income-spent;
+   return direction(remain,'Anggaran rumah tangga surplus','Anggaran rumah tangga defisit','Anggaran rumah tangga seimbang','Dengan pemasukan '+money(income)+' dan seluruh alokasi '+money(spent)+', '+(remain<0?'terdapat kekurangan '+money(-remain):'sisa anggaran '+money(remain))+' per bulan.');
+ }
+ case 'living':{
+   const change=last-first;
+   return fcInsight_(change>.005?'warning':change<-.005?'positive':'neutral',change>.005?'Biaya hidup diproyeksikan naik':change<-.005?'Biaya hidup diproyeksikan turun':'Biaya hidup diproyeksikan tetap','Biaya hidup bulanan '+r.main+' menjadi '+stat('Perkiraan bulanan 5 tahun lagi')+' setelah lima tahun. Perubahan nominal '+money(change)+' pada asumsi inflasi input.');
+ }
+ case 'family':{
+   const total=['emergency','home','education','retirement'].reduce((s,k)=>s+g(k),0),monthly=fcDeposit(total,g('saved'),g('rate'),Math.round(g('years')*12));
+   return fcInsight_(monthly<.005?'positive':'neutral',monthly<.005?'Target terpenuhi dalam proyeksi':'Masih membutuhkan setoran rutin','Total target keluarga '+money(total)+'. '+(monthly<.005?'Saldo awal diproyeksikan cukup pada akhir horizon.':'Setoran gabungan sekitar '+r.main+' agar mendekati target sesuai asumsi return dan durasi.'));
+ }
+ case 'wedding':{
+   const total=g('guests')*g('catering')+['venue','decor','photo','other'].reduce((s,k)=>s+g(k),0),gap=Math.max(0,total-g('saved'));
+   return fcInsight_(gap===0?'positive':'neutral',gap===0?'Dana acara telah tercukupi':'Dana acara belum tercukupi','Anggaran acara '+r.main+'. '+(gap>0?'Dana tambahan '+money(gap)+' atau sekitar '+stat('Tabungan per bulan')+' selama periode persiapan.':'Saldo sekarang menutup anggaran yang dimodelkan.'));
+ }
+ case 'education':{
+   const years=g('startAge')-g('age'),costs=Array.from({length:g('studyYears')},(_,i)=>g('tuition')*Math.pow(1+g('inflation')/100,years+i)),target=costs.reduce((s,c,i)=>s+c/Math.pow(1+g('return')/100,i),0),gap=Math.max(0,target-g('saved')*Math.pow(1+g('return')/100,years));
+   return fcInsight_(gap<.005?'positive':years===0?'warning':'neutral',gap<.005?'Target pendidikan terpenuhi dalam proyeksi':years===0?'Kebutuhan pendidikan sudah jatuh tempo':'Masih ada kebutuhan dana pendidikan','Dana pada awal pendidikan diperkirakan '+r.main+'. '+(gap<.005?'Saldo awal diproyeksikan cukup.':'Kekurangan proyeksi dari saldo awal '+money(gap)+'. '+(years===0?'Periode persiapan sudah habis.':'Setoran bulanan estimasi '+stat('Setoran bulanan')+'.')));
+ }
+ case 'savings':{
+   const monthly=fcDeposit(g('target'),g('saved'),g('rate'),g('months'));
+   return fcInsight_(monthly<.005?'positive':'neutral',monthly<.005?'Saldo awal cukup dalam proyeksi':'Target membutuhkan setoran tambahan','Target '+money(g('target'))+' dalam '+value(g('months'))+' bulan. '+(monthly<.005?'Saldo awal diproyeksikan cukup pada akhir periode.':'Setoran estimasi '+r.main+' per bulan; hasil mengikuti return dan keteraturan setoran.'));
+ }
+ case 'mortgage':{
+   const n=Math.round(g('years')*12),fixed=Math.min(n,Math.round(g('fixedYears')*12)),loan=g('price')*(1-g('downPct')/100);
+   let tone='neutral',title='Angsuran sesuai asumsi bunga';
+   if(loan<=0){tone='positive';title='Tidak ada pokok pinjaman';}
+   else if(fixed>0&&fixed<n&&g('floatRate')>g('fixedRate')){tone='warning';title='Potensi kenaikan angsuran';}
+   else if(fixed>0&&fixed<n&&g('floatRate')<g('fixedRate')){tone='positive';title='Angsuran fase kedua lebih rendah';}
+   return fcInsight_(tone,title,'Angsuran awal '+r.main+(fixed>0&&fixed<n?', angsuran setelah perubahan bunga '+stat('Angsuran setelah bunga berubah'):'')+'. Estimasi total bunga '+stat('Total estimasi bunga')+' dan dana awal '+stat('Dana awal (DP + biaya)')+'.');
+ }
+ case 'rentbuy':{
+   const diff=last-r.secondarySeries.at(-1).y;
+   return fcInsight_('neutral',Math.abs(diff)<.005?'Kedua skenario relatif setara':diff>0?'Skenario beli lebih tinggi dalam simulasi':'Skenario sewa lebih tinggi dalam simulasi','Selisih estimasi kekayaan akhir '+money(Math.abs(diff))+'. Hasil dipengaruhi asumsi apresiasi, biaya hunian, dan return investasi alternatif; bukan rekomendasi untuk membeli atau menyewa.');
+ }
+ case 'payoff':{
+   const saving=stat('Penghematan bunga dari ekstra'),noBaseline=saving.startsWith('Baseline');
+   return fcInsight_('positive','Utang terlunasi dalam simulasi','Estimasi waktu lunas '+r.main+', dengan total bunga '+stat('Total bunga')+'. '+(g('extra')===0?'Tidak ada tambahan pembayaran pada skenario ini.':noBaseline?'Skenario tanpa ekstra tidak lunas dalam batas 50 tahun.':'Penghematan bunga dibanding tanpa ekstra: '+saving+'.'));
+ }
+ case 'retirement':{
+   const years=g('retireAge')-g('age'),target=g('expense')*Math.pow(1+g('inflation')/100,years)*12/(g('withdraw')/100),gap=target-last;
+   return fcInsight_(gap>.005?'warning':'positive',gap>.005?'Target pensiun belum tercapai':'Target pensiun tercapai dalam proyeksi','Dana akhir '+stat('Proyeksi dana terkumpul')+' dibanding target '+r.main+'. '+(gap>.005?'Kekurangan diperkirakan '+money(gap)+'.':'Proyeksi menutup target sebesar '+money(Math.max(0,-gap))+' di atas kebutuhan.')+' Hasil tetap bergantung pada asumsi.');
+ }
+ default: return fcInsight_('neutral','Ringkasan simulasi',r.label+': '+r.main+'.');
+ }
+}
+function fn36Outcome_(){
+ try{const r=fn36Result_();return {result:r,analysis:fcAnalysis_(FC.active,fcInit(FC.active),r)};}
+ catch(error){return {error:error.message||'Parameter belum valid.',analysis:fcInsight_('warning','Analisis menunggu parameter valid',error.message||'Lengkapi semua parameter dengan angka yang valid.')};}
+}
+function fn36InsightHtml_(outcome=fn36Outcome_()){
+ const a=outcome.analysis;return '<section class="fn36-insight fn36-insight-'+a.tone+'" aria-labelledby="fn36InsightTitle"><div class="fn36-insight-head">'+fn36Icon_('analytics')+'<div><h3 id="fn36InsightTitle">Analisis hasil</h3><span>Interpretasi otomatis · mengikuti input</span></div><span class="fn36-insight-badge"><i></i>'+({'positive':'Positif','warning':'Perlu perhatian','neutral':'Simulasi'}[a.tone]||'Simulasi')+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.text)+'</p></section>';
+}
+
+function fcResultHtml(outcome=fn36Outcome_()){
+ const r=outcome.result;if(!r){const err={message:outcome.error};return '<div class="fn36-result-head">'+fn36Icon_('risk')+'<div><h2>Hasil simulasi</h2><p>Periksa parameter.</p></div></div><div class="fn36-error" role="status"><span>!</span><div><b>Perhitungan belum dapat dilakukan</b><p>'+esc(err.message)+'</p></div></div>';}
  const stats=r.stats||[],rows=r.rows||[],isPortfolio=FC.active==='portfolio';
  return '<div class="fn36-result-head">'+fn36Icon_('analytics')+'<div><h2>Hasil simulasi</h2><p>Berubah mengikuti parameter.</p></div><span class="fn36-live"><i></i> Live</span></div><div class="fn36-result-hero"><small>'+esc(r.label)+'</small><strong>'+esc(r.main)+'</strong>'+(typeof r.score==='number'?'<div class="fn36-score"><div><i style="width:'+Math.max(0,Math.min(100,r.score))+'%"></i></div><small>Skor heuristik simulasi 0–100</small></div>':'')+'</div><div class="fn36-stat-grid">'+stats.map(([l,value],i)=>'<div class="fn36-stat fn36-'+['mint','iris','sand','sky','rose'][i%5]+'"><small>'+esc(l)+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>'+fcSeriesSvg(r)+(rows.length?'<div class="fn36-result-rows"><h3>Rincian komponen</h3>'+rows.map(row=>'<div class="fn36-result-row"><div><b>'+esc(row.label)+'</b>'+(isPortfolio?'<small>'+esc(row.current+' → '+row.target)+'</small>':'')+'</div><div><strong>'+esc(row.now||'—')+'</strong>'+(row.action?'<small>'+esc(row.action)+'</small>':'')+'</div></div>').join('')+'</div>':'')+'<p class="fn36-limit">'+esc(r.notice)+'</p>';
 }
 function fn36RefreshCatalog_(){const grid=document.getElementById('fc-grid'),tabs=document.getElementById('fn36Tabs');if(grid)grid.innerHTML=fn36CatalogHtml_();if(tabs)tabs.innerHTML=fn36CategoryButtons_();}
-function fcUpdateResult(){const box=document.getElementById('fc-result');if(box)box.innerHTML=fcResultHtml();}
+function fcUpdateResult(){const box=document.getElementById('fc-result'),analysis=document.getElementById('fn36Analysis');if(!box&&!analysis)return;const outcome=fn36Outcome_();if(box)box.innerHTML=fcResultHtml(outcome);if(analysis)analysis.innerHTML=fn36InsightHtml_(outcome);}
 function fn36RefreshWorkbench_(){const work=document.getElementById('fc-workbench'),hero=document.getElementById('fn36ActiveHero');if(work)work.innerHTML=fn36Workbench_();if(hero)hero.innerHTML=fn36ActiveHero_();}
 function fcSelect(id){if(!FC_TOOLS.some(t=>t.id===id))return;FC.active=id;fcInit(id);fn36RefreshCatalog_();fn36RefreshWorkbench_();fn36Scroll_('fc-workbench');}
 const fn36ValidNum_=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x));
@@ -32806,10 +33040,10 @@ function fcApplyFinora(){
  FC.prefilled[FC.active]=count+' parameter diperbarui dari snapshot Finora'+(ready?' dan estimasi 30 hari berdasarkan '+days+' hari observasi':'')+'. Saldo bukan dana yang otomatis tersedia untuk tujuan tertentu; sesuaikan sebelum memakai hasil.';
  fn36RefreshWorkbench_();toast(count+' parameter terisi. Periksa kembali sebelum menggunakan simulasi.','success');
 }
-function fn36Summary_(r){const t=fcTool();return [t.name,r.label+': '+r.main,...r.stats.map(x=>x.join(': ')),...(r.rows||[]).map(row=>[row.label,row.now,row.current&&row.target?row.current+' → '+row.target:'',row.action].filter(Boolean).join(' · ')),r.notice].join('\n');}
+function fn36Summary_(r){const t=fcTool(),a=fcAnalysis_(t.id,fcInit(t.id),r);return [t.name,r.label+': '+r.main,...r.stats.map(x=>x.join(': ')),...(r.rows||[]).map(row=>[row.label,row.now,row.current&&row.target?row.current+' → '+row.target:'',row.action].filter(Boolean).join(' · ')),'Analisis — '+a.title,a.text,r.notice].join('\n');}
 async function fn36Copy_(){try{const r=fn36Result_(),summary=fn36Summary_(r);if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(summary);}else{const field=document.createElement('textarea');field.value=summary;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';document.body.appendChild(field);field.select();let ok=false;try{ok=document.execCommand('copy');}finally{field.remove();}if(!ok)throw Error('Clipboard tidak tersedia. Gunakan ekspor CSV.');}toast('Ringkasan simulasi berhasil disalin.','success');}catch(err){toast(err.message||'Tidak dapat menyalin. Gunakan ekspor CSV.','error');}}
 function fn36Export_(){
- try{const r=fn36Result_(),t=fcTool(),rows=[{bagian:'Model',parameter:t.name,nilai:'',catatan:''},...t.fields.map(f=>({bagian:'Input',parameter:f.label,nilai:fcInit(t.id)[f.id],catatan:f.unit})),{bagian:'Hasil',parameter:r.label,nilai:r.main,catatan:''},...r.stats.map(([parameter,nilai])=>({bagian:'Rincian',parameter,nilai,catatan:''})),...(r.rows||[]).map(row=>({bagian:'Komponen',parameter:row.label,nilai:row.now||'',catatan:[row.current&&row.target?row.current+' → '+row.target:'',row.action].filter(Boolean).join(' · ')})),...(r.series||[]).map(p=>({bagian:'Proyeksi utama',parameter:'Tahun '+fcValue(p.x),nilai:Math.round(p.y),catatan:''})),...(r.secondarySeries||[]).map(p=>({bagian:'Proyeksi sewa',parameter:'Tahun '+fcValue(p.x),nilai:Math.round(p.y),catatan:''})),{bagian:'Catatan',parameter:'Asumsi',nilai:'',catatan:r.notice}];download(toCSV(rows,['bagian','parameter','nilai','catatan']),'finora-calculator-'+t.id+'.csv','text/csv;charset=utf-8');toast('Hasil dan parameter simulasi siap diunduh.','success');}catch(err){toast(err.message||'Ekspor tidak dapat dilakukan.','error');}
+ try{const r=fn36Result_(),t=fcTool(),a=fcAnalysis_(t.id,fcInit(t.id),r),rows=[{bagian:'Model',parameter:t.name,nilai:'',catatan:''},...t.fields.map(f=>({bagian:'Input',parameter:f.label,nilai:fcInit(t.id)[f.id],catatan:f.unit})),{bagian:'Hasil',parameter:r.label,nilai:r.main,catatan:''},...r.stats.map(([parameter,nilai])=>({bagian:'Rincian',parameter,nilai,catatan:''})),...(r.rows||[]).map(row=>({bagian:'Komponen',parameter:row.label,nilai:row.now||'',catatan:[row.current&&row.target?row.current+' → '+row.target:'',row.action].filter(Boolean).join(' · ')})),...(r.series||[]).map(p=>({bagian:'Proyeksi utama',parameter:'Tahun '+fcValue(p.x),nilai:Math.round(p.y),catatan:''})),...(r.secondarySeries||[]).map(p=>({bagian:'Proyeksi sewa',parameter:'Tahun '+fcValue(p.x),nilai:Math.round(p.y),catatan:''})),{bagian:'Analisis',parameter:a.title,nilai:'',catatan:a.text},{bagian:'Catatan',parameter:'Asumsi',nilai:'',catatan:r.notice}];download(toCSV(rows,['bagian','parameter','nilai','catatan']),'finora-calculator-'+t.id+'.csv','text/csv;charset=utf-8');toast('Hasil dan parameter simulasi siap diunduh.','success');}catch(err){toast(err.message||'Ekspor tidak dapat dilakukan.','error');}
 }
 document.addEventListener('click',e=>{
  if(state.view!=='calculators')return;
