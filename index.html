@@ -201,64 +201,1340 @@
     }
   }
 </style>
+  
+
+<style>
+
+/* ---------- GLOBAL DESIGN ---------- */
+
+.finora-auth-refined {
+  --fn-red: #ff3347;
+  --fn-rose: #ff7183;
+  --fn-ink: #252330;
+  --fn-muted: #85828d;
+  --fn-border: #f0e1e5;
+
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--fn-ink);
+}
+
+.finora-auth-refined,
+.finora-auth-refined * {
+  box-sizing: border-box;
+}
+
+.finora-auth-refined button,
+.finora-auth-refined input {
+  font-family: inherit;
+}
+
+/* ---------- BALANCED DESKTOP GRID ---------- */
+
+@media (min-width: 1024px) {
+  .finora-auth-refined > .grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(410px, 515px) !important;
+  }
+}
+
+/* ---------- LEFT HERO ---------- */
+
+.finora-auth-refined aside {
+  background:
+    radial-gradient(
+      circle at 100% 85%,
+      rgba(255,255,255,.12),
+      transparent 46%
+    ),
+    linear-gradient(
+      130deg,
+      #ff3347 0%,
+      #ff5166 58%,
+      #ff8291 100%
+    ) !important;
+}
+
+/* Reduce the exaggerated circular decoration */
+
+.finora-auth-refined .finora-hero-ring::before {
+  width: 490px !important;
+  height: 490px !important;
+
+  top: 16% !important;
+  right: -260px !important;
+
+  border-color: rgba(255,255,255,.20) !important;
+
+  box-shadow:
+    0 0 0 65px rgba(255,255,255,.035),
+    0 0 0 130px rgba(255,255,255,.025) !important;
+}
+
+.finora-auth-refined .finora-hero-ring::after {
+  display: none !important;
+}
+
+/* Hero content layout */
+
+.finora-auth-refined aside > div {
+  padding:
+    42px clamp(36px, 5.2vw, 78px) !important;
+
+  gap: 26px;
+}
+
+/* Brand identity */
+
+.finora-auth-refined aside > div > div:first-child {
+  gap: 12px !important;
+}
+
+.finora-auth-refined aside > div > div:first-child > div:first-child {
+  width: 48px !important;
+  height: 48px !important;
+
+  border-radius: 14px !important;
+  font-size: 28px !important;
+}
+
+.finora-auth-refined aside > div > div:first-child .text-\[44px\] {
+  font-size: 29px !important;
+  letter-spacing: -.055em !important;
+}
+
+.finora-auth-refined aside > div > div:first-child .text-\[11px\] {
+  font-size: 9px !important;
+  letter-spacing: .16em !important;
+}
+
+/* Main content width */
+
+.finora-auth-refined aside > div > div:nth-child(2) {
+  max-width: 650px;
+}
+
+/* Hero eyebrow */
+
+.finora-auth-refined aside > div > div:nth-child(2) > div:first-child {
+  padding: 7px 12px !important;
+
+  font-size: 9px !important;
+  letter-spacing: .11em !important;
+
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.28);
+}
+
+/* Main hero headline — most important fix */
+
+.finora-auth-refined aside h1 {
+  max-width: 610px !important;
+
+  margin-top: 20px !important;
+  margin-bottom: 16px !important;
+
+  font-size: clamp(38px, 3.45vw, 54px) !important;
+  line-height: 1.13 !important;
+
+  font-weight: 800 !important;
+  letter-spacing: -.048em !important;
+}
+
+/* Supporting description */
+
+.finora-auth-refined aside h1 + p {
+  max-width: 480px !important;
+
+  margin-top: 0 !important;
+
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+
+  color: rgba(255,255,255,.88) !important;
+  letter-spacing: -.01em;
+}
+
+/* Feature cards — smaller and cleaner */
+
+.finora-auth-refined aside .grid.grid-cols-2 {
+  max-width: 475px !important;
+  gap: 11px !important;
+  margin-top: 26px !important;
+}
+
+.finora-auth-refined aside .grid.grid-cols-2 > div {
+  padding: 15px 17px !important;
+
+  border-radius: 15px !important;
+
+  background: rgba(255,255,255,.095) !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+
+  box-shadow: none !important;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.finora-auth-refined aside .grid.grid-cols-2 > div > div:first-child {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: -.04em !important;
+}
+
+.finora-auth-refined aside .grid.grid-cols-2 > div > div:last-child {
+  margin-top: 5px !important;
+
+  font-size: 10px !important;
+  line-height: 1.65 !important;
+
+  color: rgba(255,255,255,.85) !important;
+}
+
+/* Footer */
+
+.finora-auth-refined aside > div > div:last-child {
+  font-size: 10px !important;
+  color: rgba(255,255,255,.78) !important;
+}
+
+/* ---------- RIGHT AUTH AREA ---------- */
+
+.finora-auth-refined main {
+  min-width: 0;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255,90,115,.055),
+      transparent 48%
+    ),
+    #fffafb;
+
+  padding: 28px 25px !important;
+}
+
+/* Form width */
+
+.finora-auth-refined main > section {
+  max-width: 455px !important;
+}
+
+/* Form surface — no oversized floating card */
+
+.finora-auth-refined main > section > div:last-child {
+  padding: 25px 26px !important;
+
+  border-radius: 21px !important;
+
+  background: rgba(255,255,255,.96) !important;
+  border: 1px solid #f1e5e8 !important;
+
+  box-shadow:
+    0 14px 44px rgba(60,24,37,.045),
+    0 2px 8px rgba(60,24,37,.02) !important;
+
+  backdrop-filter: none !important;
+}
+
+/* Brand */
+
+.finora-auth-refined main > section > div:last-child > div:first-child {
+  gap: 10px !important;
+}
+
+.finora-auth-refined main > section > div:last-child > div:first-child > div:first-child {
+  width: 37px !important;
+  height: 37px !important;
+
+  border-radius: 11px !important;
+
+  font-size: 17px !important;
+}
+
+.finora-auth-refined main > section > div:last-child > div:first-child .text-base {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.finora-auth-refined main > section > div:last-child > div:first-child .text-\[11px\] {
+  font-size: 9px !important;
+  letter-spacing: .12em !important;
+}
+
+/* Headline */
+
+.finora-auth-refined #headline {
+  margin: 0 !important;
+
+  font-size: clamp(24px, 2.1vw, 29px) !important;
+  line-height: 1.25 !important;
+
+  font-weight: 800 !important;
+  letter-spacing: -.037em !important;
+
+  color: #252330 !important;
+}
+
+.finora-auth-refined #subhead {
+  margin-top: 7px !important;
+
+  font-size: 11px !important;
+  line-height: 1.75 !important;
+
+  color: #89818d !important;
+}
+
+.finora-auth-refined main > section > div:last-child > div:nth-child(2) {
+  margin-top: 23px !important;
+}
+
+/* ---------- LOGIN / REGISTER TABS ---------- */
+
+.finora-auth-refined #tabs {
+  margin-top: 20px !important;
+
+  padding: 4px !important;
+
+  border-radius: 13px !important;
+
+  background: #fff3f5 !important;
+  border: 1px solid #f6e3e7 !important;
+
+  box-shadow: none !important;
+}
+
+.finora-auth-refined #tabs button {
+  min-height: 42px !important;
+
+  padding: 8px 10px !important;
+
+  border-radius: 10px !important;
+
+  font-size: 11px !important;
+  font-weight: 800 !important;
+
+  transition:
+    background .2s ease,
+    color .2s ease,
+    box-shadow .2s ease !important;
+}
+
+.finora-auth-refined #tabs button[aria-selected="true"] {
+  color: #fff !important;
+
+  background: linear-gradient(
+    115deg,
+    #ff3347,
+    #ff6377
+  ) !important;
+
+  box-shadow: 0 6px 14px rgba(255,51,71,.16) !important;
+}
+
+/* ---------- FORM SPACING ---------- */
+
+.finora-auth-refined #authForm {
+  margin-top: 20px !important;
+}
+
+.finora-auth-refined #authForm > * + * {
+  margin-top: 12px !important;
+}
+
+.finora-auth-refined .finora-field-label {
+  margin-bottom: 6px !important;
+
+  color: #35313b !important;
+
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+.finora-auth-refined .finora-input {
+  width: 100% !important;
+  min-width: 0;
+
+  min-height: 46px !important;
+  height: 46px !important;
+
+  padding: 0 13px !important;
+
+  border-radius: 11px !important;
+  border: 1px solid #ebdfe4 !important;
+
+  background: #fff !important;
+
+  color: #252330 !important;
+
+  font-size: 12px !important;
+  font-weight: 550 !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+
+  transition:
+    border-color .18s ease,
+    box-shadow .18s ease !important;
+}
+
+.finora-auth-refined .finora-input:focus {
+  outline: none !important;
+
+  border-color: #ff6679 !important;
+
+  box-shadow:
+    0 0 0 3px rgba(255,51,71,.085) !important;
+}
+
+.finora-auth-refined .finora-input::placeholder {
+  color: #aaa0a8 !important;
+}
+
+/* Password icon */
+
+.finora-auth-refined .finora-password-wrapper input {
+  padding-right: 53px !important;
+}
+
+.finora-auth-refined .finora-eye-btn {
+  right: 7px !important;
+  width: 35px !important;
+  height: 35px !important;
+}
+
+/* Forgot password */
+
+.finora-auth-refined #forgotBtn {
+  font-size: 10px !important;
+  color: #ef3853 !important;
+}
+
+/* ---------- PRIMARY BUTTON ---------- */
+
+.finora-auth-refined #submitBtn {
+  min-height: 47px !important;
+
+  padding: 11px 16px !important;
+
+  margin-top: 18px !important;
+
+  border-radius: 11px !important;
+
+  font-size: 12px !important;
+  font-weight: 800 !important;
+
+  background: linear-gradient(
+    110deg,
+    #ff3347,
+    #ff6275
+  ) !important;
+
+  box-shadow:
+    0 8px 18px rgba(255,51,71,.17) !important;
+
+  transform: none !important;
+}
+
+.finora-auth-refined #submitBtn:hover:not(:disabled) {
+  box-shadow:
+    0 11px 22px rgba(255,51,71,.23) !important;
+
+  filter: brightness(1.025);
+}
+
+.finora-auth-refined #submitBtn:active {
+  transform: translateY(1px) !important;
+}
+
+/* ---------- GOOGLE LOGIN ---------- */
+
+.finora-auth-refined #googleLoginArea {
+  margin-top: 19px !important;
+}
+
+.finora-auth-refined .finora-divider {
+  font-size: 10px !important;
+  gap: 12px !important;
+  color: #9b949d !important;
+}
+
+.finora-auth-refined #googleLoginBtn {
+  min-height: 46px !important;
+  height: 46px !important;
+
+  margin-top: 14px !important;
+
+  border-radius: 11px !important;
+
+  font-size: 11px !important;
+
+  box-shadow: none !important;
+
+  transform: none !important;
+}
+
+.finora-auth-refined #googleLoginBtn:hover {
+  border-color: #ffb9c5 !important;
+  background: #fffafb !important;
+}
+
+/* ---------- PRIVACY NOTE ---------- */
+
+.finora-auth-refined main > section > div:last-child > div:last-child {
+  margin-top: 18px !important;
+
+  padding: 13px 14px !important;
+
+  border-radius: 13px !important;
+
+  background: #fff9fa !important;
+  border: 1px solid #f5e7eb !important;
+}
+
+.finora-auth-refined main > section > div:last-child > div:last-child p {
+  font-size: 10px !important;
+  line-height: 1.7 !important;
+  color: #948893 !important;
+}
+
+/* ---------- ERROR / SUCCESS MESSAGE ---------- */
+
+.finora-auth-refined .message {
+  margin: 13px 0 !important;
+
+  padding: 12px 13px !important;
+
+  border-radius: 11px !important;
+
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 1023px) {
+
+  .finora-auth-refined main {
+    padding: 17px 15px 35px !important;
+  }
+
+  .finora-auth-refined main > section {
+    max-width: 480px !important;
+  }
+
+  /* Compact mobile branding */
+  .finora-auth-refined main > section > div:first-child {
+    margin-bottom: 12px !important;
+
+    padding: 17px 19px !important;
+
+    border-radius: 17px !important;
+  }
+
+  .finora-auth-refined main > section > div:first-child h2 {
+    margin-top: 12px !important;
+
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+
+    letter-spacing: -.035em !important;
+  }
+
+  .finora-auth-refined main > section > div:first-child p {
+    font-size: 10px !important;
+    line-height: 1.6 !important;
+  }
+
+  .finora-auth-refined main > section > div:last-child {
+    padding: 21px 18px !important;
+    border-radius: 17px !important;
+  }
+
+  .finora-auth-refined #headline {
+    font-size: 25px !important;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .finora-auth-refined main {
+    padding: 12px 10px 28px !important;
+  }
+
+  .finora-auth-refined main > section > div:last-child {
+    padding: 18px 14px !important;
+  }
+
+  .finora-auth-refined #headline {
+    font-size: 23px !important;
+  }
+
+  .finora-auth-refined .finora-input {
+    font-size: 12px !important;
+  }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .finora-auth-refined *,
+  .finora-auth-refined *::before,
+  .finora-auth-refined *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+
+<style>
+/* ==========================================
+   FINORA — SAVINGS HERO REFINED
+   Scoped, balanced and responsive
+   ========================================== */
+
+.finora-auth-refined aside.fn-auth-saving-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      circle at 100% 72%,
+      rgba(255,255,255,.11),
+      transparent 50%
+    ),
+    linear-gradient(
+      132deg,
+      #ff3347 0%,
+      #ff5268 57%,
+      #ff8293 100%
+    ) !important;
+}
+
+/* Decorative ambient element */
+.fn-auth-saving-hero::before {
+  content: "";
+  position: absolute;
+  width: 470px;
+  height: 470px;
+  right: -230px;
+  top: 22%;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 0 0 65px rgba(255,255,255,.035),
+    0 0 0 130px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+
+/* Inner layout */
+.finora-auth-refined aside.fn-auth-saving-hero
+> .fn-auth-hero-inner {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 100dvh;
+  min-width: 0;
+
+  padding: 42px clamp(36px, 5vw, 78px) !important;
+  gap: 30px;
+}
+
+/* BRAND */
+
+.fn-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fn-auth-brand-logo {
+  display: grid;
+  place-items: center;
+
+  width: 49px;
+  height: 49px;
+  flex: 0 0 49px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.46);
+
+  background: rgba(255,255,255,.14);
+  color: #fff;
+
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.fn-auth-brand-identity {
+  min-width: 0;
+}
+
+.fn-auth-brand-name {
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: 1.1;
+}
+
+.fn-auth-brand-name span {
+  opacity: .7;
+}
+
+.fn-auth-brand-caption {
+  display: block;
+  margin-top: 3px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  opacity: .85;
+}
+
+/* MAIN: TEXT AND ILLUSTRATION */
+
+.fn-auth-hero-main {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.48fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.fn-auth-hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+/* Eyebrow */
+.fn-auth-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 100px;
+
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.32);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.fn-auth-live-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+
+  display: inline-block;
+  border-radius: 50%;
+  background: #49e6aa;
+  box-shadow: 0 0 0 4px rgba(73,230,170,.14);
+}
+
+/* Headline */
+.finora-auth-refined aside.fn-auth-saving-hero
+.fn-auth-hero-heading {
+  margin: 23px 0 0 !important;
+  max-width: 100% !important;
+
+  font-size: clamp(40px, 3.25vw, 53px) !important;
+  line-height: 1.13 !important;
+  letter-spacing: -.055em !important;
+  font-weight: 800 !important;
+
+  color: #fff;
+}
+
+.fn-auth-hero-heading span {
+  display: block;
+}
+
+/* Description */
+.finora-auth-refined aside.fn-auth-saving-hero
+.fn-auth-hero-description {
+  max-width: 490px !important;
+  margin: 17px 0 0 !important;
+
+  font-size: 12.5px !important;
+  line-height: 1.85 !important;
+
+  color: rgba(255,255,255,.91) !important;
+}
+
+/* VALUE CARDS */
+
+.fn-auth-value-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 11px;
+  margin-top: 27px;
+}
+
+.fn-auth-value-card {
+  min-width: 0;
+  padding: 15px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,.11);
+  border: 1px solid rgba(255,255,255,.26);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.fn-auth-value-card:hover {
+  background: rgba(255,255,255,.17);
+  transform: translateY(-2px);
+}
+
+.fn-auth-value-icon {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.29);
+  background: rgba(255,255,255,.15);
+}
+
+.fn-auth-value-card strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.fn-auth-value-card p {
+  margin: 5px 0 0;
+  font-size: 10px;
+  line-height: 1.65;
+  color: rgba(255,255,255,.84);
+}
+
+/* SAVING ILLUSTRATION */
+
+.fn-auth-saving-visual {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+
+.fn-auth-visual-aura {
+  position: absolute;
+  inset: 16% -10% 13%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,.11),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.finora-auth-refined aside.fn-auth-saving-hero
+.fn-auth-saving-visual .fn-auth-saving-art {
+  position: relative !important;
+  inset: auto !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  max-width: 350px !important;
+  height: auto !important;
+  max-height: 550px !important;
+
+  margin: 0 auto !important;
+  object-fit: contain;
+
+  opacity: .98;
+  transform: none !important;
+  animation: none !important;
+
+  filter: drop-shadow(
+    0 18px 28px rgba(108,17,43,.13)
+  ) !important;
+
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 82% 81% at 50% 50%,
+      #000 61%,
+      transparent 100%
+    );
+
+  mask-image:
+    radial-gradient(
+      ellipse 82% 81% at 50% 50%,
+      #000 61%,
+      transparent 100%
+    );
+}
+
+/* FOOTER */
+
+.fn-auth-hero-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  font-size: 10px;
+  color: rgba(255,255,255,.77);
+}
+
+/* FINORA — FIX HERO WHITE BACKGROUND */
+
+.finora-auth-refined aside.fn-auth-saving-hero
+.fn-auth-hero-main {
+  display: grid !important;
+  grid-template-columns:
+    minmax(0, 1.48fr) minmax(0, 1fr);
+
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  max-width: none !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.finora-auth-refined aside.fn-auth-saving-hero
+.fn-auth-hero-copy {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .finora-auth-refined aside.fn-auth-saving-hero
+  .fn-auth-hero-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fn-auth-secure-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.23);
+  background: rgba(255,255,255,.09);
+}
+
+/* RESPONSIVE DESKTOP */
+
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .fn-auth-hero-main {
+    grid-template-columns: 1fr;
+  }
+
+  .fn-auth-saving-visual {
+    display: none;
+  }
+
+  .finora-auth-refined aside.fn-auth-saving-hero
+  .fn-auth-hero-heading {
+    font-size: clamp(39px, 4vw, 50px) !important;
+  }
+}
+
+/* MOBILE: original compact login layout remains */
+
+@media (max-width: 1023px) {
+  .fn-auth-saving-hero {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-auth-value-card {
+    transition: none !important;
+  }
+
+  .fn-auth-value-card:hover {
+    transform: none;
+  }
+}
+</style>
+
+<style id="fnV3HeroCSS">
+/* ============================================================
+   FINORA — IMMERSIVE SAVINGS HERO V3
+   Changes affect LEFT auth hero only. Existing form / IDs intact.
+   ============================================================ */
+.finora-auth-refined aside.fn-auth-hero-v3 {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 84% 52%, rgba(255,184,192,.15), transparent 48%),
+    linear-gradient(115deg,#ff344c 0%,#ff5269 58%,#ff8594 100%) !important;
+}
+/* Overrides old round ornaments without touching the right panel. */
+.finora-auth-refined aside.fn-auth-hero-v3::before {
+  content: "";
+  position: absolute;
+  inset: auto -22% 7% auto;
+  width: min(70%,630px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 0 0 57px rgba(255,255,255,.024),
+              0 0 0 116px rgba(255,255,255,.012);
+  pointer-events: none;
+  z-index: 0;
+}
+.finora-auth-refined aside.fn-auth-hero-v3::after { content: none !important; }
+
+.finora-auth-refined aside.fn-auth-hero-v3 > .fn-v3-shell {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: clamp(28px,4.5vh,44px) clamp(30px,4.3vw,66px) !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+.fn-auth-hero-v3 .fn-v3-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.fn-auth-hero-v3 .fn-v3-brand-mark {
+  width: 51px; height: 51px; flex: 0 0 51px;
+  display: grid; place-items: center;
+  border-radius: 15px; border: 1px solid rgba(255,255,255,.43);
+  background: rgba(255,255,255,.15); box-shadow: inset 0 1px rgba(255,255,255,.22);
+  color: #fff; font-size: 29px; font-weight: 800;
+}
+.fn-auth-hero-v3 .fn-v3-brand-word { font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -.065em; }
+.fn-auth-hero-v3 .fn-v3-brand-word span { opacity: .68; }
+.fn-auth-hero-v3 .fn-v3-brand-caption { display:block; margin-top:5px; font-size:9px; font-weight:800; letter-spacing:1.8px; opacity:.89; }
+
+.finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-stage {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0,1.43fr) minmax(0,.96fr) !important;
+  gap: clamp(4px,1vw,16px) !important;
+  align-self: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: min(68dvh, 650px);
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-copy {
+  position: relative; z-index: 2; min-width: 0;
+  padding: 0 !important; margin: 0;
+  background: none !important; border: none !important; box-shadow: none !important;
+}
+.fn-auth-hero-v3 .fn-v3-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  max-width: 100%; min-height: 31px; padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 9px; line-height: 1.4; font-weight: 800; letter-spacing: .95px;
+  white-space: normal; color: #fff;
+  border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.12);
+}
+.fn-auth-hero-v3 .fn-v3-kicker i,
+.fn-auth-hero-v3 .fn-v3-secure i {
+  display: inline-block; flex: 0 0 7px; width: 7px; height: 7px;
+  border-radius: 50%; background: #57e7b1;
+  box-shadow: 0 0 0 4px rgba(87,231,177,.13);
+}
+.finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-title {
+  margin: 23px 0 0 !important;
+  padding: 0 !important;
+  max-width: 650px !important;
+  color: #fff !important;
+  font-size: clamp(45px,3.62vw,56px) !important;
+  font-weight: 800 !important;
+  line-height: 1.13 !important;
+  letter-spacing: -.058em !important;
+  text-wrap: balance;
+}
+.fn-auth-hero-v3 .fn-v3-title span { display: block; }
+.finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-intro {
+  margin: 18px 0 0 !important;
+  max-width: 510px !important;
+  color: rgba(255,255,255,.93) !important;
+  font-size: 13.3px !important;
+  line-height: 1.85 !important;
+  font-weight: 500;
+}
+.fn-auth-hero-v3 .fn-v3-features {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  width: 100%; gap: 12px; margin-top: 30px;
+}
+.fn-auth-hero-v3 .fn-v3-feature {
+  min-width: 0; min-height: 144px; padding: 17px 17px 15px;
+  border: 1px solid rgba(255,255,255,.31); border-radius: 17px;
+  color: #fff; background: rgba(255,255,255,.10);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
+  transition: transform .22s ease,background .22s ease;
+}
+.fn-auth-hero-v3 .fn-v3-feature:hover { transform: translateY(-3px); background: rgba(255,255,255,.16); }
+.fn-auth-hero-v3 .fn-v3-feature-icon {
+  display: grid; place-items:center; width:34px; height:34px;
+  border:1px solid rgba(255,255,255,.33); border-radius:10px;
+  background:rgba(255,255,255,.12); margin-bottom: 11px;
+}
+.fn-auth-hero-v3 .fn-v3-feature strong {
+  display:block; color:#fff; font-size:19px; line-height:1.25; font-weight:800; letter-spacing:-.035em;
+}
+.fn-auth-hero-v3 .fn-v3-feature p {
+  margin:6px 0 0; color:rgba(255,255,255,.91); font-size:10.5px; line-height:1.6;
+}
+/* The original WEBP includes a pale color field: multiply + soft mask
+   integrates the pale field with ruby background instead of a rectangle. */
+.finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-visual {
+  position: relative; z-index: 1; min-width: 0;
+  width: 100%; height: min(70dvh,650px); min-height: 460px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: 0; background: transparent;
+  pointer-events: none;
+}
+.fn-auth-hero-v3 .fn-v3-visual-light {
+  position: absolute; inset: 13% -14% 8% -10%; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%,rgba(255,154,168,.22),transparent 70%);
+}
+.finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-visual img {
+  position: relative !important;
+  display: block !important;
+  inset: auto !important;
+  width: 115% !important;
+  max-width: 440px !important;
+  height: auto !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  object-fit: contain;
+  transform: translateX(-4%) translateY(1%) !important;
+  animation: none !important;
+  mix-blend-mode: multiply;
+  opacity: .98;
+  filter: saturate(1.16) contrast(1.04) !important;
+  -webkit-mask-image: radial-gradient(ellipse 89% 79% at 50% 48%,#000 52%,rgba(0,0,0,.95) 65%,transparent 94%);
+  mask-image: radial-gradient(ellipse 89% 79% at 50% 48%,#000 52%,rgba(0,0,0,.95) 65%,transparent 94%);
+}
+.fn-auth-hero-v3 .fn-v3-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; padding: 0;
+  color:rgba(255,255,255,.83); font-size:10px; line-height:1.6;
+}
+.fn-auth-hero-v3 .fn-v3-secure {
+  display:inline-flex; align-items:center; gap:10px; padding:7px 12px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.08);
+}
+/* Responsive: hero is always hidden on mobile, as original authentication screen. */
+@media (max-width:1023px) {
+  .finora-auth-refined aside.fn-auth-hero-v3 { display:none !important; }
+}
+@media (min-width:1024px) and (max-width:1320px) {
+  .finora-auth-refined aside.fn-auth-hero-v3 > .fn-v3-shell { padding-left:30px !important; padding-right:26px !important; }
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-stage { grid-template-columns:minmax(0,1.38fr) minmax(0,.8fr) !important; }
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-title { font-size:clamp(40px,3.65vw,48px) !important; }
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-visual { min-height:350px; }
+  .fn-auth-hero-v3 .fn-v3-feature { min-height:126px; padding:13px; }
+}
+@media (min-width:1024px) and (max-width:1150px) {
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-stage { grid-template-columns:1fr !important; min-height:auto; }
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-visual { display:none !important; }
+}
+@media (min-width:1024px) and (max-height:780px) {
+  .finora-auth-refined aside.fn-auth-hero-v3 > .fn-v3-shell { padding-top:24px !important; padding-bottom:24px !important; }
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-stage { min-height: min(72dvh,560px); }
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-visual { height:min(73dvh,560px); min-height:340px; }
+  .finora-auth-refined aside.fn-auth-hero-v3 .fn-v3-title { font-size:clamp(40px,3.4vw,50px) !important; margin-top:16px !important; }
+  .fn-auth-hero-v3 .fn-v3-features { margin-top:19px; }
+  .fn-auth-hero-v3 .fn-v3-feature { min-height:120px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fn-auth-hero-v3 .fn-v3-feature { transition:none; }
+}
+
+/* FINORA — ASTRA INFINITA FOOTER LINK */
+
+.fn-auth-hero-v3 .fn-v3-astra-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+
+  font-size: 10px;
+  letter-spacing: .1px;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.fn-auth-hero-v3 .fn-v3-astra-link strong {
+  font-weight: 800;
+  color: #fff;
+}
+
+.fn-auth-hero-v3 .fn-v3-astra-link:hover {
+  background: rgba(255,255,255,.22);
+  border-color: rgba(255,255,255,.55);
+  transform: translateY(-2px);
+}
+
+.fn-auth-hero-v3 .fn-v3-astra-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+</style>
 </head>
 <body>
-<div class="min-h-screen relative overflow-hidden">
+<div class="min-h-screen relative overflow-hidden finora-auth-refined">
   <div class="grid min-h-screen lg:grid-cols-[minmax(0,1.12fr)_minmax(420px,520px)]">
     
     <!-- LEFT HERO -->
-    <aside class="relative hidden lg:flex bg-finora-hero text-white overflow-hidden finora-noise finora-hero-ring">
-      <div class="relative z-10 flex min-h-screen w-full flex-col justify-between px-10 xl:px-16 py-10 xl:py-14">
-        
-        <div class="flex items-center gap-4">
-          <div class="h-16 w-16 rounded-2xl border border-white/35 bg-white/15 shadow-[0_10px_30px_rgba(255,255,255,.12)] flex items-center justify-center text-4xl font-extrabold">
-            F
-          </div>
-          <div>
-            <div class="text-[44px] font-extrabold tracking-[-0.06em] leading-none">finora<span class="opacity-70">.</span></div>
-            <div class="mt-1 text-[11px] uppercase tracking-[0.32em] font-bold text-white/80">
-              Personal Wealth Workspace
+   
+<!-- FINORA AUTH HERO — COMPACT IMMERSIVE V3 -->
+<aside class="hidden lg:flex fn-auth-saving-hero fn-auth-hero-v3" aria-label="Tentang Finora">
+  <div class="fn-v3-shell">
+
+    <!-- Identity: do not touch auth form on the right -->
+    <header class="fn-v3-brand">
+      <div class="fn-v3-brand-mark" aria-hidden="true">F</div>
+      <div class="fn-v3-brand-type">
+        <div class="fn-v3-brand-word">finora<span>.</span></div>
+        <span class="fn-v3-brand-caption">PERSONAL WEALTH WORKSPACE</span>
+      </div>
+    </header>
+
+    <!-- Single, vertically balanced hero stage -->
+    <section class="fn-v3-stage" aria-labelledby="fnV3HeroTitle">
+      <div class="fn-v3-copy">
+        <div class="fn-v3-kicker"><i aria-hidden="true"></i> PERSONAL WEALTH WORKSPACE</div>
+
+        <h1 id="fnV3HeroTitle" class="fn-v3-title">
+          Uang lebih tertata.
+          <span>Impian lebih dekat.</span>
+        </h1>
+
+        <p class="fn-v3-intro">
+          Catat transaksi, buat kantong tabungan, kelola target keuangan,
+          dan pahami kondisi finansial dalam satu ruang pribadi yang aman dan terstruktur.
+        </p>
+
+        <div class="fn-v3-features">
+          <article class="fn-v3-feature">
+            <div class="fn-v3-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+                <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/>
+              </svg>
             </div>
-          </div>
-        </div>
-
-        <div class="max-w-[720px]">
-          <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.28em] text-white/85 finora-card-blur">
-            <span class="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_0_6px_rgba(110,231,183,.15)]"></span>
-            Private Financial Operating System
-          </div>
-
-          <h1 class="mt-6 text-[54px] xl:text-[76px] leading-[0.96] tracking-[-0.07em] font-extrabold max-w-[780px]">
-            Uang lebih tertata.
-            <br>
-            Impian lebih dekat.
-          </h1>
-
-          <p class="mt-6 max-w-[560px] text-[17px] leading-8 text-white/88">
-            Catat transaksi, buat kantong tabungan, kelola target keuangan, dan pahami kondisi finansial dalam satu ruang pribadi yang elegan, aman, dan terstruktur.
-          </p>
-
-          <div class="mt-10 grid max-w-[560px] grid-cols-2 gap-4">
-            <div class="rounded-3xl border border-white/25 bg-white/12 p-5 finora-card-blur shadow-[0_18px_40px_rgba(0,0,0,.08)]">
-              <div class="text-[28px] font-extrabold tracking-[-0.05em]">Privat</div>
-              <div class="mt-2 text-sm text-white/80">Database terpisah per akun dan kontrol sesi personal.</div>
+            <strong>Privat</strong>
+            <p>Database terpisah per akun dengan kendali sesi personal.</p>
+          </article>
+          <article class="fn-v3-feature">
+            <div class="fn-v3-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+                <path d="M4 20V11M10 20V5M16 20v-8M22 20V3"/>
+              </svg>
             </div>
-            <div class="rounded-3xl border border-white/25 bg-white/12 p-5 finora-card-blur shadow-[0_18px_40px_rgba(0,0,0,.08)]">
-              <div class="text-[28px] font-extrabold tracking-[-0.05em]">Lengkap</div>
-              <div class="mt-2 text-sm text-white/80">Budget, investasi, analitik, laporan, dan automasi.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-6 flex-wrap text-sm text-white/80">
-          <div>© Finora • Built for mindful money management</div>
-          <div class="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 finora-card-blur">
-            <span class="h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
-            Member Access Secure Session
-          </div>
+            <strong>Lengkap</strong>
+            <p>Budget, investasi, laporan dan automasi dalam satu tempat.</p>
+          </article>
         </div>
       </div>
-    </aside>
+
+      <!-- Intentionally part of the hero background, not a white card -->
+      <div class="fn-v3-visual" aria-hidden="true">
+        <span class="fn-v3-visual-light"></span>
+        <img src="./finora-saving-person.webp"
+             alt="" width="400" height="670"
+             decoding="async" loading="eager" fetchpriority="low" />
+      </div>
+    </section>
+
+    <footer class="fn-v3-footer">
+      <span>© Finora · Built for mindful money management</span>
+      
+<a
+  href="https://astrainfinita.vercel.app/#home"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fn-v3-secure fn-v3-astra-link"
+  title="Kunjungi Astra Infinita"
+>
+  <i aria-hidden="true"></i>
+Part of <strong>Astra Infinita</strong>
+  <span aria-hidden="true">↗</span>
+</a>
+
+    </footer>
+  </div>
+</aside>
+<!-- END FINORA AUTH HERO V3 -->
+
 
     <!-- RIGHT PANEL -->
     <main class="relative flex items-center justify-center px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -278,7 +1554,8 @@
               </div>
             </div>
             <h2 class="mt-5 text-[30px] leading-[1.02] tracking-[-0.05em] font-extrabold">
-              Login, daftar, dan pulihkan akun dengan pengalaman yang lebih premium.
+              Uang lebih tertata.
+Impian lebih dekat.
             </h2>
             <p class="mt-3 text-sm leading-6 text-white/85">
               Akses seluruh ruang keuangan pribadimu dengan antarmuka yang rapi, mewah, dan responsif.
