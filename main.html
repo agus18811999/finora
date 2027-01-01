@@ -24452,6 +24452,29 @@ body [data-finora-loading="settings"] .se35-skel-control .f9-skel-card,body [dat
 
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<style id="finora-session-exit-polish">
+#status.status.ok{background:linear-gradient(135deg,#f0fff8,#e4f7ed)!important;border:1px solid #b9e1cc!important;color:#236d54!important}#status.status.ok i{background:#22a675!important;box-shadow:0 0 0 4px #22a6751e!important}#status.status.pending i{background:#d9a24c!important;box-shadow:0 0 0 4px #d9a24c22!important}#status.status.error i,#status.status.offline i{background:#c83658!important;box-shadow:0 0 0 4px #c836581c!important}
+#finoraLogoutDialog{width:min(440px,calc(100vw - 32px))!important;max-width:none!important;margin:auto!important;padding:0!important;overflow:hidden!important;border:1px solid #e9bcce!important;border-radius:26px!important;color:#482536!important;background:linear-gradient(135deg,#fffafb,#fae6ef 60%,#f7d9e7)!important;box-shadow:0 32px 90px #64253f44!important;animation:fnExitDialog .24s cubic-bezier(.2,.8,.2,1) both!important}
+#finoraLogoutDialog::backdrop{background:#29142472!important;backdrop-filter:blur(5px);animation:fnExitDim .2s ease both}
+#finoraLogoutDialog .f9-confirm-head{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;padding:30px 28px 16px!important;background:transparent!important;color:#482536!important;border:0!important}
+#finoraLogoutDialog .f9-confirm-head>span{width:64px!important;height:64px!important;display:grid!important;place-items:center!important;border:1px solid #edb7cc!important;border-radius:20px!important;color:#b52250!important;background:linear-gradient(145deg,#f9d1e2,#fff5f8)!important;box-shadow:0 9px 20px #b53a5b19!important}
+#finoraLogoutDialog .f9-confirm-head svg{width:29px;height:29px}
+#finoraLogoutDialog h2{margin:0!important;color:#482536!important;font-size:25px!important;font-weight:850!important;line-height:1.18!important;text-align:center!important;letter-spacing:-.035em!important}
+#finoraLogoutDialog #f9-confirm-text{margin:0!important;padding:0 28px 18px!important;text-align:center!important;font-size:13px!important;line-height:1.7!important;color:#795369!important}
+#finoraLogoutDialog .fn-logout-note{display:flex;align-items:center;gap:12px;margin:0 24px 20px;padding:13px 14px;border:1px solid #e9bfd1;border-radius:16px;background:linear-gradient(135deg,#fff7fa,#f9e0eb);color:#a33760;font-size:12px}
+#finoraLogoutDialog .fn-logout-note svg{flex:0 0 24px;width:24px;height:24px}#finoraLogoutDialog .fn-logout-note strong,#finoraLogoutDialog .fn-logout-note small{display:block}#finoraLogoutDialog .fn-logout-note small{font-size:11px;color:#80576c;margin-top:3px}
+#finoraLogoutDialog .f9-confirm-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:0 24px 24px!important;background:transparent!important;border:0!important}
+#finoraLogoutDialog [data-cancel],#finoraLogoutDialog [data-confirm]{min-height:46px!important;border-radius:14px!important;font-size:12px!important;font-weight:800!important;text-align:center!important;white-space:normal!important}
+#finoraLogoutDialog [data-cancel]{border:1px solid #e3b5cb!important;background:linear-gradient(135deg,#fffafd,#fae5ee)!important;color:#96335d!important}
+#finoraLogoutDialog [data-confirm]{border:1px solid #a82a54!important;background:linear-gradient(115deg,#a31c4b,#dc3b67)!important;color:white!important;box-shadow:0 8px 20px #ad295837!important}
+#finoraLogoutCurtain{position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;isolation:isolate;background:radial-gradient(ellipse at 78% 12%,#f6c6d8,transparent 56%),linear-gradient(145deg,#fff7fa,#f9dce8)!important;color:#52273c!important}
+.fn-logout-progress{width:min(84vw,360px);display:grid;justify-items:center;gap:13px;text-align:center;animation:fnExitDialog .22s ease-out both}
+.fn-logout-emblem{display:grid;place-items:center;width:66px;height:66px;border-radius:20px;background:linear-gradient(140deg,#a51c4d,#f05b78);box-shadow:0 15px 35px #a82c5435;color:white;font-size:35px;font-weight:850}
+.fn-logout-eyebrow{font-size:9px;letter-spacing:.16em;font-weight:800;color:#a04768}.fn-logout-progress h2{font-size:30px;font-weight:850;letter-spacing:-.045em;line-height:1.15;margin:0;color:#52273c}.fn-logout-progress p{font-size:13px;line-height:1.6;margin:0;color:#805369}
+.fn-logout-meter{width:120px;height:5px;border-radius:999px;background:#eac2d3;overflow:hidden}.fn-logout-meter span{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#a51d4c,#ed718b);animation:fnExitMeter .42s linear both}
+@keyframes fnExitDialog{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}@keyframes fnExitDim{from{opacity:0}to{opacity:1}}@keyframes fnExitMeter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#finoraLogoutDialog,#finoraLogoutDialog::backdrop,.fn-logout-progress,.fn-logout-meter span{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -24827,15 +24850,39 @@ function toast(message,fail=false,options={}){
  stack.append(el);resume();return el;
 }
 window.FinoraNotification=Object.freeze({show:toast,inline:finoraInlineNotice_,clear:()=>{[...($('toastStack')?.children||[])].forEach(n=>n.dismiss?.(true))}});
-/* Canonical online/synchronization state shared by header, sidebar and profile. */
+/* Connection state follows verified API responses, not navigator.onLine alone. */
 let finoraSyncLabel_='Menyiapkan workspace',finoraSyncKind_='pending';
+let finoraBackendState_='unknown',finoraBackendLastOk_=0,finoraBackendFailedAt_=0;
+let finoraIsLoggingOut_=false;
+function finoraNetworkBlocked_(){
+ return finoraIsLoggingOut_||(finoraBackendState_==='unreachable'&&Date.now()-finoraBackendFailedAt_<30000);
+}
+function finoraBackendReply_(){
+ if(finoraIsLoggingOut_)return;
+ finoraBackendLastOk_=Date.now();finoraBackendState_='reachable';finoraBackendFailedAt_=0;finoraPaintStatus_();
+}
+function finoraBackendFailure_(startedAt){
+ if(finoraIsLoggingOut_||finoraBackendLastOk_>startedAt)return;
+ finoraBackendState_='unreachable';finoraBackendFailedAt_=Date.now();finoraPaintStatus_();
+}
 function setStatus(text,type='pending'){
  finoraSyncLabel_=String(text||'Perlu sinkronisasi');finoraSyncKind_=type||'ok';finoraPaintStatus_();
 }
 function finoraPaintStatus_(){
- const offline=navigator.onLine===false,kind=offline?'offline':finoraSyncKind_,text=offline?'Offline · data tersimpan di memori':finoraSyncLabel_;
- const el=$('status');if(el){el.className='fn-hdr-status status '+kind;el.title=text;el.querySelector('span').textContent=offline?'Offline':text}
- const foot=$('f10FootStatus');if(foot){foot.dataset.status=kind;foot.title=text;$('f10FootText').textContent=text}
+ if(finoraIsLoggingOut_)return;
+ let kind=finoraSyncKind_,text=finoraSyncLabel_,short=text;
+ if(finoraBackendState_==='unreachable'){
+   kind=navigator.onLine===false?'offline':'error';
+   short=kind==='offline'?'Offline':'Koneksi tertunda';
+   text=short+' · Server belum merespons. Data terakhir hanya ada di memori.';
+ }else if(finoraBackendState_==='unknown'&&navigator.onLine===false){
+   kind='pending';short='Memeriksa koneksi';text='Status browser belum dapat dipastikan; menunggu respons server.';
+ }else if(finoraBackendState_==='reachable'&&kind==='ok'){
+   short=text.startsWith('Sinkron')?'Online · '+text:text;
+   text=short+' · Server terhubung';
+ }
+ const el=$('status');if(el){el.className='fn-hdr-status status '+kind;el.title=text;el.setAttribute('aria-label',text);const label=el.querySelector('span');if(label)label.textContent=short}
+ const foot=$('f10FootStatus');if(foot){foot.dataset.status=kind;foot.title=text;const label=$('f10FootText');if(label)label.textContent=text}
  const profile=$('f10ProfileStatus');if(profile)profile.textContent=text;
 }
 
@@ -24851,8 +24898,24 @@ const FINORA_SESSION_KEY='FINORA_MULTI_SESSION_V1';
 function finoraReadSession_(){
   try{return JSON.parse(sessionStorage.getItem(FINORA_SESSION_KEY)||'null');}catch{return null;}
 }
-function finoraSetSession_(s){sessionStorage.setItem(FINORA_SESSION_KEY,JSON.stringify(s));finoraIdToken=s.idToken;}
-function finoraLogout_(){sessionStorage.removeItem(FINORA_SESSION_KEY);finoraIdToken='';finoraClearPrivateState_();location.replace('index.html');}
+function finoraSetSession_(s){if(finoraIsLoggingOut_)return;sessionStorage.setItem(FINORA_SESSION_KEY,JSON.stringify(s));finoraIdToken=s.idToken;}
+function finoraLogout_(){
+ if(finoraIsLoggingOut_)return;
+ if(state.busy){toast('Tunggu proses penyimpanan selesai.','warning');return;}
+ finoraIsLoggingOut_=true;
+ // Invalidate the session before showing any animation; no new API requests can start.
+ try{sessionStorage.removeItem(FINORA_SESSION_KEY)}catch(_){}
+ finoraIdToken='';finoraBackendState_='unknown';
+ const curtain=document.createElement('div');curtain.id='finoraLogoutCurtain';
+ curtain.setAttribute('role','status');curtain.setAttribute('aria-live','polite');
+ curtain.innerHTML='<div class="fn-logout-progress"><span class="fn-logout-emblem" aria-hidden="true">F</span><span class="fn-logout-eyebrow">FINORA / PRIVATE WEALTH STUDIO</span><h2>Sampai jumpa.</h2><p>Menutup sesi akunmu dengan aman.</p><div class="fn-logout-meter" aria-hidden="true"><span></span></div></div>';
+ document.body.append(curtain);
+ try{finoraClearPrivateState_()}catch(_){state.snap=null;state.preview=null;try{$('content')?.replaceChildren()}catch(__){}}
+ // Only a non-sensitive branded curtain remains visible during the brief exit.
+ for(const child of Array.from(document.body.children)){if(child!==curtain&&child.tagName!=='STYLE'&&child.tagName!=='SCRIPT'){child.hidden=true;child.inert=true;}}
+ const go=()=>{try{sessionStorage.removeItem(FINORA_SESSION_KEY)}catch(_){}finoraIdToken='';location.replace('index.html')};
+ setTimeout(go,window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:420);
+}
 async function finoraEnsureSession_(){
   const session=finoraReadSession_();
   if(!session?.idToken||!session.refreshToken)throw new Error('Silakan login kembali.');
@@ -24906,13 +24969,21 @@ async function finoraConfirm_(message){
   const prior=document.activeElement;
   const dialog=document.createElement('dialog');
   dialog.className='f9-confirm';
+  const exiting=/^Keluar/i.test(String(message));
+  if(exiting){dialog.id='finoraLogoutDialog';dialog.classList.add('fn-logout-confirm');}
   dialog.setAttribute('aria-labelledby','f9-confirm-title');
   dialog.setAttribute('aria-describedby','f9-confirm-text');
   dialog.innerHTML='<div class="f9-confirm-head"><span aria-hidden="true">!</span><h2 id="f9-confirm-title">Konfirmasi tindakan</h2></div><p id="f9-confirm-text"></p><div class="f9-confirm-actions"><button type="button" class="btn btn-light" data-cancel>Batal</button><button type="button" class="btn btn-primary" data-confirm>Lanjutkan</button></div>';
   dialog.querySelector('p').textContent=String(message);
   const deleting=/^(Hapus|Batalkan)/i.test(String(message));
-  dialog.querySelector('h2').textContent=deleting?'Konfirmasi perubahan':'Konfirmasi tindakan';
-  dialog.querySelector('[data-confirm]').textContent=deleting?'Ya, lanjutkan':/^Keluar/i.test(String(message))?'Keluar':'Lanjutkan';
+  dialog.querySelector('h2').textContent=exiting?'Keluar dari Finora?':deleting?'Konfirmasi perubahan':'Konfirmasi tindakan';
+  if(exiting){
+    dialog.querySelector('.f9-confirm-head>span').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3m12-8h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>';
+    dialog.querySelector('p').textContent=String(message).includes('profil')?'Sesi akun akan ditutup. Perubahan profil yang belum disimpan akan dibuang; data yang sudah tersimpan tetap aman.':'Sesi akun akan ditutup di perangkat ini. Data keuangan yang telah tersimpan tidak akan dihapus.';
+    dialog.querySelector('[data-cancel]').textContent='Tetap di Finora';
+    dialog.querySelector('p').insertAdjacentHTML('afterend','<div class="fn-logout-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><strong>Sesi privat</strong><small>Masuk kembali untuk membuka workspace.</small></span></div>');
+  }
+  dialog.querySelector('[data-confirm]').textContent=exiting?'Ya, keluar':deleting?'Ya, lanjutkan':'Lanjutkan';
   document.body.append(dialog);
   return new Promise(resolve=>{
     let accepted=false;
@@ -24966,7 +25037,7 @@ function finoraLoadModuleOnce_(view){
 let finoraPrefetchTimer_=0,finoraPrefetchBusy_=false;
 async function finoraPrefetch_(view){
  const names=finoraRequired_(view);
- if(!state.snap||state.busy||navigator.onLine===false||document.visibilityState==='hidden'||finoraPrefetchBusy_||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'')||!names.some(n=>!finoraLazyLoaded.has(n)))return;
+ if(!state.snap||state.busy||finoraNetworkBlocked_()||document.visibilityState==='hidden'||finoraPrefetchBusy_||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'')||!names.some(n=>!finoraLazyLoaded.has(n)))return;
  finoraPrefetchBusy_=true;
  try{if(await finoraLoadModuleOnce_(view)){finoraNavCounters_.prefetched++;FinoraPerformance.record('Prefetched module',1,view)}}catch(_){}finally{finoraPrefetchBusy_=false}
 }
@@ -25119,6 +25190,7 @@ async function finoraRpcAuthReady_() {
 }
 
 async function rpc(action, payload = {}) {
+  if(finoraIsLoggingOut_)throw new Error('Sesi sedang ditutup.');
   const scriptUrl=checkConfig();
   const span=FinoraPerformance.start('API response (ms)');
 
@@ -25129,6 +25201,8 @@ async function rpc(action, payload = {}) {
     try{await finoraRpcAuthReady_();}catch(error){FinoraPerformance.end(span,action+' AUTH FAILED');throw error;}finally{FinoraPerformance.end(authSpan);}
   }
 
+  if(finoraIsLoggingOut_)throw new Error('Sesi sedang ditutup.');
+  const rpcStartedAt=Date.now();
   const id = 'finora_' + browserNonce();
 
   return new Promise((resolve, reject) => {
@@ -25218,6 +25292,8 @@ async function rpc(action, payload = {}) {
       }
 
       if(msg.perf&&typeof msg.perf==='object'){for(const [key,label] of [['serverMs','Backend execution (ms)'],['authMs','Backend auth (ms)'],['dbMs','Database fetch (ms)'],['apiMs','Backend API (ms)']])if(Number.isFinite(msg.perf[key]))FinoraPerformance.record(label,msg.perf[key],action);if(['HIT','MISS'].includes(msg.perf.cache))FinoraPerformance.record('Server cache '+msg.perf.cache,1,action);}
+      if(finoraIsLoggingOut_){finish(new Error('Sesi sedang ditutup.'));return;}
+      finoraBackendReply_();
       const result = msg.result;
 
       if (!result?.success) {
@@ -25242,6 +25318,7 @@ async function rpc(action, payload = {}) {
     }
 
     timer = setTimeout(() => {
+      finoraBackendFailure_(rpcStartedAt);
       finish(
         new Error(
           'Server tidak merespons dalam 90 detik.'
@@ -25256,6 +25333,7 @@ async function rpc(action, payload = {}) {
     try {
       form.submit();
     } catch (error) {
+      finoraBackendFailure_(rpcStartedAt);
       finish(
         new Error(
           'Gagal mengirim request Apps Script: ' +
@@ -33814,16 +33892,16 @@ function finoraScrollRestore_(){
 }
 function finoraNavSchedule_(delay=450){
  clearTimeout(finoraNavTimer_);
- if(!state.snap||document.visibilityState==='hidden')return;
+ if(finoraIsLoggingOut_||!state.snap||document.visibilityState==='hidden')return;
  finoraNavTimer_=setTimeout(()=>{finoraRevalidate_().catch(()=>{})},delay);
 }
 function finoraNoBackground_(){
  // Do not rerender while a form, receipt, OCR, calculator, or dialog can contain unsaved inputs.
  const active=document.activeElement;
- return state.busy||state.syncRequired||navigator.onLine===false||document.visibilityState==='hidden'||$('modalRoot')?.childElementCount||finoraConfirmPending_||finoraDirtyViews_.has(state.view)||state.view==='calculators'||(state.view==='scanner'&&Boolean(V3.scanFile))||(state.view==='data'&&Boolean(state.preview))||Boolean(active?.closest?.('#content input,#content textarea,#content select,#content [contenteditable=true]'));
+ return state.busy||state.syncRequired||finoraNetworkBlocked_()||document.visibilityState==='hidden'||$('modalRoot')?.childElementCount||finoraConfirmPending_||finoraDirtyViews_.has(state.view)||state.view==='calculators'||(state.view==='scanner'&&Boolean(V3.scanFile))||(state.view==='data'&&Boolean(state.preview))||Boolean(active?.closest?.('#content input,#content textarea,#content select,#content [contenteditable=true]'));
 }
 function finoraNeedsRevalidation_(view){
- if(!finoraHasTables_(view))return false;const now=Date.now();
+ if(!finoraHasTables_(view))return false;if(finoraBackendState_!=='reachable')return true;const now=Date.now();
  return now-finoraCoreTime_>=FINORA_NAV_TTL_||finoraRequired_(view).some(n=>now-(finoraTableTime_.get(n)||0)>=FINORA_NAV_TTL_);
 }
 async function finoraRevalidate_(){
@@ -33962,8 +34040,8 @@ function finoraInstallShell_(){
  window.addEventListener('resize',finoraHideTip_,{passive:true});
  function routed(){const view=finoraRouteFromHash_();if(view!==state.view)openView(view,{history:'none'})}
  window.addEventListener('popstate',routed);window.addEventListener('hashchange',routed);
- window.addEventListener('offline',()=>{finoraPaintStatus_();toast('Koneksi terputus. Data yang sudah dimuat tetap tersedia.','warning')});
- window.addEventListener('online',()=>{setStatus('Online · perlu sinkronisasi','pending');toast('Koneksi kembali tersedia.','info');finoraNavSchedule_()});
+ window.addEventListener('offline',()=>{if(finoraIsLoggingOut_)return;finoraBackendState_='unknown';finoraPaintStatus_();finoraNavSchedule_(500)});
+ window.addEventListener('online',()=>{if(finoraIsLoggingOut_)return;finoraBackendState_='unknown';finoraBackendFailedAt_=0;setStatus('Memeriksa koneksi','pending');finoraNavSchedule_(300)});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')finoraNavSchedule_()});
  window.addEventListener('pageshow',e=>{if(e.persisted){const session=finoraReadSession_();if(!session||finoraSessionIdentity_!==String(session.email||session.uid||'')){finoraClearPrivateState_();location.replace('index.html')}}});
  setInterval(()=>{if(document.visibilityState==='visible')finoraNavSchedule_(0)},60000);
