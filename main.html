@@ -34055,5 +34055,129 @@ if (document.readyState === 'loading') {
 }
 
 </script>
+<!-- FINORA FESTIVE OVERLAY 2027 — independent decoration only; no application code changed -->
+<style id="finora-festive-overlay-style">
+#finora-festive-overlay{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none!important;z-index:2147482000;isolation:isolate;contain:strict;user-select:none}
+#finora-festive-overlay *{pointer-events:none!important}
+#finora-festive-overlay canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#finora-festive-santa{position:absolute;top:clamp(50px,14vh,185px);left:0;width:clamp(200px,24vw,340px);aspect-ratio:500/278;opacity:0;visibility:hidden;transform:translate3d(-120%,0,0);will-change:transform,opacity;perspective:850px}
+#finora-festive-santa.is-flying{visibility:visible;animation:fnSantaFlight2027 8.4s cubic-bezier(.23,.64,.58,.92) both}
+#finora-festive-santa .fn-santa-figure{width:100%;height:100%;display:block;filter:drop-shadow(0 11px 13px #8b244145);transform-style:preserve-3d;animation:fnSantaBob2027 1.8s ease-in-out infinite}
+#finora-festive-santa .fn-santa-bell{animation:fnSantaBell2027 1s ease-in-out infinite;transform-origin:430px 119px}
+#finora-festive-santa .fn-santa-sparkle{animation:fnSantaTwinkle2027 1.5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+#finora-festive-santa .fn-santa-sparkle:nth-of-type(2n){animation-delay:-.7s}
+#finora-festive-wish{position:absolute;left:50%;top:9%;transform:translate(-50%,-18px) scale(.96);opacity:0;white-space:nowrap;text-align:center;font-family:Georgia,serif;font-weight:bold;letter-spacing:-.035em;line-height:1.05;font-size:clamp(24px,3.4vw,44px);color:#b02b59;text-shadow:0 2px 0 #ffe9bb,0 7px 28px #f8a1bd66,0 0 25px #fff7cc;filter:drop-shadow(0 2px 6px #ffffff);will-change:opacity,transform}
+#finora-festive-wish span{display:block;font-size:.59em;color:#ab7044;letter-spacing:.14em;text-transform:uppercase}
+#finora-festive-wish.is-visible{animation:fnWish2027 3.9s ease-in-out both}
+@keyframes fnSantaFlight2027{0%{opacity:0;transform:translate3d(-112%,46px,0) rotate(-5deg)}12%{opacity:1}39%{transform:translate3d(calc(43vw - 50%),-29px,0) rotate(2deg)}70%{transform:translate3d(calc(76vw - 50%),12px,0) rotate(-1deg)}91%{opacity:1}100%{opacity:0;transform:translate3d(calc(100vw + 14px),-46px,0) rotate(-6deg)}}
+@keyframes fnSantaBob2027{0%,100%{transform:translateY(0) rotateY(-3deg)}50%{transform:translateY(-8px) rotateY(2deg)}}
+@keyframes fnSantaBell2027{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+@keyframes fnSantaTwinkle2027{0%,100%{opacity:.35;scale:.75}50%{opacity:1;scale:1.12}}
+@keyframes fnWish2027{0%{opacity:0;transform:translate(-50%,-12px) scale(.93)}15%,68%{opacity:.92;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-15px) scale(1.03)}}
+@media(max-width:600px){#finora-festive-santa{width:200px;top:15vh}#finora-festive-wish{font-size:clamp(26px,8vw,42px)}}
+@media(prefers-reduced-motion:reduce){#finora-festive-overlay{display:none!important}}
+</style>
+<script id="finora-festive-overlay-script">
+(function(){
+ 'use strict';
+ const NAME='finora-festive-overlay';
+ if(document.getElementById(NAME))return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches)return;
+ const layer=document.createElement('div');layer.id=NAME;layer.setAttribute('aria-hidden','true');layer.inert=true;
+ layer.innerHTML='<canvas aria-hidden="true"></canvas><div id="finora-festive-santa" aria-hidden="true"></div><div id="finora-festive-wish" aria-hidden="true">Happy New Year<span>2027</span></div>';
+ const santa=layer.querySelector('#finora-festive-santa'),wish=layer.querySelector('#finora-festive-wish');
+ // Original vector illustration with sculpted gradients, projected shadows and moving bell.
+ santa.innerHTML=`<svg class="fn-santa-figure" viewBox="0 0 500 278" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <linearGradient id="fn27red" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#ffb0b2"/><stop offset=".23" stop-color="#ea4f61"/><stop offset=".58" stop-color="#bd2347"/><stop offset="1" stop-color="#741332"/></linearGradient>
+  <linearGradient id="fn27coat" x1="0" y1=".1" x2="1" y2=".75"><stop stop-color="#ff818c"/><stop offset=".35" stop-color="#dc3853"/><stop offset=".75" stop-color="#b81841"/><stop offset="1" stop-color="#781631"/></linearGradient>
+  <radialGradient id="fn27face" cx=".28" cy=".24" r=".85"><stop stop-color="#ffeadc"/><stop offset=".48" stop-color="#fac1a8"/><stop offset=".85" stop-color="#e18a76"/><stop offset="1" stop-color="#cc7963"/></radialGradient>
+  <linearGradient id="fn27fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#fff7f2"/><stop offset=".8" stop-color="#e3d7dd"/><stop offset="1" stop-color="#cdbfcf"/></linearGradient>
+  <linearGradient id="fn27gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8da"/><stop offset=".25" stop-color="#ffe0a2"/><stop offset=".5" stop-color="#c68c45"/><stop offset=".7" stop-color="#ffe8b1"/><stop offset="1" stop-color="#9d613a"/></linearGradient>
+  <linearGradient id="fn27green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91dbab"/><stop offset=".38" stop-color="#398b60"/><stop offset="1" stop-color="#174836"/></linearGradient>
+  <linearGradient id="fn27boot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#81535b"/><stop offset=".5" stop-color="#382630"/><stop offset="1" stop-color="#1e1722"/></linearGradient>
+  <radialGradient id="fn27glow"><stop stop-color="#ffedcb" stop-opacity=".72"/><stop offset="1" stop-color="#ffdc9f" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="269" cy="222" rx="211" ry="44" fill="url(#fn27glow)" opacity=".44"/>
+ <g fill="none" stroke="url(#fn27gold)" stroke-width="4.5" stroke-linecap="round"><path d="M72 238q117 21 262 4 86-11 103-39 15-26-6-34"/><path d="M84 249q125 16 247 2 81-10 103-34 11-13 8-27"/><path d="m150 206 15 36m135-41 16 40"/></g>
+ <g><path d="M263 96q16-65 45-35 24-36 56-11 27-2 46 30 21 28 6 65l-20 52-148-12z" fill="url(#fn27red)" stroke="#9e2948" stroke-width="1.2"/>
+ <path d="M304 65q27 13 50 7m-68 28q23 8 39 11" stroke="#ff8e97" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M332 72q-6-21 5-33l27 9-3 25z" fill="url(#fn27green)" stroke="#d6ebc2"/>
+ <path d="M365 88l21-15 32 9-2 36-24 15-28-11z" fill="url(#fn27gold)"/><path d="M365 88l27 10 26-16m-26 16v35" stroke="#a74258" stroke-width="5" fill="none"/>
+ <path d="m346 80 17-12 27 8-2 25-21 12-21-7z" fill="url(#fn27green)"/><path d="m347 80 21 8 21-12m-21 12v24" stroke="url(#fn27gold)" stroke-width="5" fill="none"/></g>
+ <g><path d="M199 144c9-27 19-42 48-41 36 0 59 26 65 58l-2 52-137 0 2-45z" fill="url(#fn27coat)"/>
+ <ellipse cx="238" cy="165" rx="47" ry="46" fill="url(#fn27red)" opacity=".75"/>
+ <path d="M184 180q54 24 124 3l-1 17q-62 23-126-1z" fill="url(#fn27boot)"/>
+ <rect x="237" y="190" width="27" height="20" rx="5" fill="url(#fn27gold)"/><rect x="243" y="195" width="15" height="10" rx="2" fill="#492a35"/>
+ <path d="M218 208l-7 16-36 4q-12 4-9 14h68l9-31m31-1 10 18 27 1q12 2 12 13h-62l-13-30z" fill="url(#fn27boot)"/>
+ <path d="M197 143q-16 10-32 17l-23-19" fill="none" stroke="url(#fn27coat)" stroke-width="25" stroke-linecap="round"/>
+ <path d="M159 154l-9-8" stroke="url(#fn27fur)" stroke-width="23" stroke-linecap="round"/><ellipse cx="140" cy="139" rx="13" ry="11" transform="rotate(31 140 139)" fill="url(#fn27red)"/>
+ <path d="M287 143q28 24 40 17l32-17" fill="none" stroke="url(#fn27coat)" stroke-width="25" stroke-linecap="round"/>
+ <path d="M340 153l13-7" stroke="url(#fn27fur)" stroke-width="23" stroke-linecap="round"/><ellipse cx="363" cy="140" rx="13" ry="11" transform="rotate(-27 363 140)" fill="url(#fn27red)"/>
+ <path d="M140 139q-24-11-42 2" stroke="#f9dda5" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+ <g><ellipse cx="246" cy="92" rx="54" ry="54" fill="url(#fn27fur)"/><ellipse cx="197" cy="89" rx="12" ry="16" fill="url(#fn27face)"/><ellipse cx="297" cy="90" rx="11" ry="16" fill="url(#fn27face)"/>
+ <ellipse cx="247" cy="84" rx="43" ry="42" fill="url(#fn27face)"/>
+ <ellipse cx="222" cy="103" rx="12" ry="8" fill="#ec8791" opacity=".58"/><ellipse cx="272" cy="103" rx="12" ry="8" fill="#ec8791" opacity=".58"/>
+ <path d="M217 75q8-7 15-3m23 0q8-4 16 4" stroke="#fff4ed" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <ellipse cx="227" cy="84" rx="4.7" ry="6.5" fill="#53313c"/><ellipse cx="265" cy="84" rx="4.7" ry="6.5" fill="#53313c"/><circle cx="228" cy="82" r="1.8" fill="white"/><circle cx="266" cy="82" r="1.8" fill="white"/>
+ <ellipse cx="247" cy="94" rx="10.4" ry="8.5" fill="url(#fn27face)" stroke="#e28b7f" stroke-width="1.2"/>
+ <path d="M204 105q18-4 34 5 9-5 17 0 15-10 35-7-6 25-20 39l-25 25-17-14q-39-23-24-48z" fill="url(#fn27fur)"/>
+ <path d="M208 107q25-19 40-6 14-13 36 3-12 20-36 6-24 12-40-3z" fill="#fffaf6" stroke="#e9d8da" stroke-width=".6"/>
+ <path d="M238 118q10 7 18 0" stroke="#b85f68" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+ <path d="M197 61q9-40 40-48 23-8 48 16l33 3-22 28z" fill="url(#fn27red)"/>
+ <path d="M200 57q30-18 91-7" stroke="#dc2748" stroke-width="8" fill="none"/>
+ <path d="M195 62q49-18 98-2" stroke="url(#fn27fur)" stroke-width="18" stroke-linecap="round" fill="none"/>
+ <circle cx="315" cy="34" r="14" fill="url(#fn27fur)" stroke="#fffdf8" stroke-width="1.3"/></g>
+ <g><path d="M83 180q38 13 78 9 47-12 82-10l112 11q38 0 61-34 19-27 17-53 22 11 17 39-16 69-96 84H145q-49-5-62-46z" fill="url(#fn27red)" stroke="#8e2143" stroke-width="1.5"/>
+ <path d="M83 179q54 28 140 11l129 10q49-6 69-38 19-29 12-59" fill="none" stroke="url(#fn27gold)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M154 210h160" stroke="#f6bca2" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+ <path d="M194 209q9-10 18 0 7 9 18 0m34 0q9-10 18 0 7 9 18 0" fill="none" stroke="url(#fn27gold)" stroke-width="2.2" stroke-linecap="round"/>
+ <g class="fn-santa-bell"><path d="M430 119v9" stroke="#cb914d" stroke-width="2"/><path d="M422 143c-1-11 1-17 8-17s9 7 8 17l3 5h-22z" fill="url(#fn27gold)"/><circle cx="430" cy="149" r="3" fill="#b68148"/></g></g>
+ <g fill="#ffeeca" stroke="#e8bf80" stroke-width=".5"><path class="fn-santa-sparkle" d="M40 82l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><path class="fn-santa-sparkle" d="M104 48l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path class="fn-santa-sparkle" d="M455 54l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path class="fn-santa-sparkle" d="M61 155l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></g>
+ </svg>`;
+ document.body.appendChild(layer);
+ const canvas=layer.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx){layer.remove();return;}
+ let W=0,H=0,dpr=1,flakes=[],sparks=[],rockets=[],decor=[],raf=0,last=0,elapsed=0,stopped=false;
+ let nextSanta=1700,nextFire=900,nextOrnament=3400,nextWish=12200,santaVisibleUntil=0,wishUntil=0,burstsLeft=2,cycle=0;
+ const palette=['#c72559','#f7b65b','#db90b6','#a553ac','#6fb5c0','#e8bd71','#f3ebdc'];
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);dpr=Math.min(1.6,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.max(85,Math.min(230,Math.round(W*H/6500)));flakes=Array.from({length:count},()=>flake(true));sparks=[];rockets=[];decor=[];}
+ function flake(initial){return{x:rand(0,W),y:initial?rand(0,H):rand(-80,-5),r:rand(1.8,4.8),v:rand(.55,1.8),dx:rand(-.5,.5),alpha:rand(.38,.92),phase:rand(0,Math.PI*2),twist:rand(.012,.05),kind:Math.random()<.18?1:0};}
+ function drawSnow(dt){
+  for(const f of flakes){f.phase+=f.twist*dt;f.y+=f.v*dt;f.x+=(f.dx+Math.sin(f.phase)*.36)*dt;if(f.y>H+14){Object.assign(f,flake(false))}if(f.x>W+14)f.x=-6;if(f.x<-14)f.x=W+6;
+   ctx.globalAlpha=f.alpha;ctx.shadowBlur=0;
+   if(f.kind){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.phase*.3);ctx.lineWidth=.8;ctx.strokeStyle='#c97191';ctx.beginPath();for(let i=0;i<3;i++){const a=i*Math.PI/3;ctx.moveTo(-Math.cos(a)*f.r,-Math.sin(a)*f.r);ctx.lineTo(Math.cos(a)*f.r,Math.sin(a)*f.r)}ctx.stroke();ctx.restore()}
+   else{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='rgba(204,112,150,.36)';ctx.lineWidth=.65;ctx.stroke()}
+  }ctx.globalAlpha=1;
+ }
+ function launch(){const x=rand(W*.19,W*.87),y=rand(H*.08,H*.32),c=palette[Math.floor(rand(0,palette.length))];rockets.push({x,y:H*.9,tx:x+rand(-36,36),ty:y,c,t:0,d:rand(39,58),trail:[]});}
+ function explode(x,y,c){const n=Math.min(95,Math.max(45,Math.floor(W/13)));for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),v=rand(1.5,5.9);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(33,85),age:0,c:Math.random()<.28?'#e8b553':c,r:rand(1,2.9),px:x,py:y});}}
+ function drawFire(dt){
+  for(let i=rockets.length-1;i>=0;i--){const q=rockets[i];q.t+=dt;const k=Math.min(1,q.t/q.d),old=q.y;q.x+=(q.tx-q.x)*.055*dt;q.y=H*.9+(q.ty-H*.9)*k;q.trail.push({x:q.x,y:q.y});if(q.trail.length>11)q.trail.shift();ctx.globalAlpha=.78;ctx.strokeStyle=q.c;ctx.lineWidth=1.8;ctx.beginPath();q.trail.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.globalAlpha=1;if(k>=1){explode(q.x,q.y,q.c);rockets.splice(i,1);}}
+  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.age+=dt;if(p.age>=p.life){sparks.splice(i,1);continue}p.px=p.x;p.py=p.y;p.vx*=Math.pow(.987,dt);p.vy=p.vy*Math.pow(.987,dt)+.042*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.globalAlpha=Math.max(0,(1-p.age/p.life))*.86;ctx.strokeStyle=p.c;ctx.lineWidth=p.r;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.px-p.vx*1.5,p.py-p.vy*1.5);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.lineCap='butt'}
+  ctx.globalAlpha=1;if(sparks.length>600)sparks.splice(0,sparks.length-600);
+ }
+ function spawnDecoration(){const n=6;for(let i=0;i<n;i++)decor.push({x:rand(14,W-14),y:rand(-60,-8),r:rand(4,9),v:rand(.82,1.9),angle:rand(0,Math.PI*2),rot:rand(-.035,.035),kind:i%3,c:palette[Math.floor(rand(0,palette.length))]});}
+ function drawDecor(dt){for(let i=decor.length-1;i>=0;i--){const p=decor[i];p.y+=p.v*dt;p.x+=Math.sin(p.angle)*.3*dt;p.angle+=p.rot*dt;if(p.y>H+30){decor.splice(i,1);continue}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=.7;ctx.fillStyle=p.c;if(p.kind===0){ctx.beginPath();for(let j=0;j<10;j++){let a=j*Math.PI/5,r=j%2?p.r*.47:p.r;let x=Math.cos(a)*r,y=Math.sin(a)*r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill()}else if(p.kind===1){ctx.fillRect(-p.r*.7,-p.r*.7,p.r*1.4,p.r*1.4);ctx.fillStyle='#fff1cb';ctx.fillRect(-1,-p.r*.7,2,p.r*1.4);ctx.fillRect(-p.r*.7,-1,p.r*1.4,2)}else{ctx.beginPath();ctx.arc(0,0,p.r*.6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.globalAlpha=.48;ctx.beginPath();ctx.arc(-p.r*.17,-p.r*.18,p.r*.13,0,Math.PI*2);ctx.fill()}ctx.restore();}if(decor.length>28)decor.splice(0,decor.length-28);}
+ function tick(ts){if(stopped||document.hidden||reduced.matches)return;const ms=last?Math.min(34,ts-last):16.7;last=ts;elapsed+=ms;const dt=ms/16.7;ctx.clearRect(0,0,W,H);
+  if(elapsed>=nextFire){launch();if(burstsLeft>0){burstsLeft--;nextFire=elapsed+rand(550,1100)}else{burstsLeft=2;nextFire=elapsed+rand(15500,22500);cycle++}}
+  if(elapsed>=nextWish){wish.classList.remove('is-visible');void wish.offsetWidth;wish.classList.add('is-visible');wishUntil=elapsed+3900;nextWish=elapsed+rand(35000,55000)}
+  if(elapsed>=nextSanta){santa.classList.remove('is-flying');void santa.offsetWidth;santa.classList.add('is-flying');santaVisibleUntil=elapsed+8400;nextSanta=elapsed+rand(32000,45000)}
+  if(santaVisibleUntil&&elapsed>santaVisibleUntil){santa.classList.remove('is-flying');santaVisibleUntil=0}
+  if(wishUntil&&elapsed>wishUntil){wish.classList.remove('is-visible');wishUntil=0}
+  if(elapsed>=nextOrnament){spawnDecoration();nextOrnament=elapsed+rand(8000,13000)}
+  drawSnow(dt);drawFire(dt);drawDecor(dt);raf=requestAnimationFrame(tick);
+ }
+ function pause(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;santa.style.animationPlayState='paused';wish.style.animationPlayState='paused';}
+ function resume(){if(stopped||document.hidden||reduced.matches||raf)return;last=0;santa.style.animationPlayState='running';wish.style.animationPlayState='running';raf=requestAnimationFrame(tick);}
+ function handleVisibility(){if(document.hidden)pause();else resume();}
+ function handleMotion(){if(reduced.matches){pause();layer.hidden=true}else{layer.hidden=false;resume();}}
+ function clean(){stopped=true;pause();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',handleVisibility);reduced.removeEventListener?.('change',handleMotion);layer.remove();}
+ resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',handleVisibility);reduced.addEventListener?.('change',handleMotion);window.addEventListener('pagehide',e=>{if(e.persisted)pause();else clean()},{once:true});window.addEventListener('pageshow',resume);resume();
+})();
+</script>
+<!-- END FINORA FESTIVE OVERLAY 2027 -->
 </body>
 </html>
